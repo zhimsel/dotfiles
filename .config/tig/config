@@ -10,7 +10,9 @@ set diff-options  = -m
 set grep-view-file-name-display = auto
 
 # Colors
-color cursor default default reverse
+color cursor      default default reverse
+color cursor-blur default default reverse
+color title-blur  default default reverse
 
 ########################################
 # More vim-like bindings
