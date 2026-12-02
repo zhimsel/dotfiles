@@ -105,6 +105,10 @@ alias helm='helm ${=KUBE_CONTEXT:+--kube-context ${KUBE_CONTEXT}} ${=KUBE_NAMESP
 # Lazy
 # alias k='kubectl'
 alias kx='kubectx'
+
+# tmux sets TERM to 'tmux-256color', which breaks k9s.
+# e.g.: https://github.com/derailed/k9s/issues/3773
+k9s() { TERM=xterm-256color command k9s "$@" }
 # }}}
 
 # MacOS {{{
