@@ -1,8 +1,14 @@
-require('zhimsel.options')
-require('zhimsel.key-maps')
-require('zhimsel.visual')
+-- Core: options, key maps, autocommands; no plugins
+require('zhimsel.core')
 
 local ok, _ = pcall(require, 'zhimsel_local')
+
+-- Hosts that don't need plugins (servers) stop here: NVIM_PROFILE=core.
+-- Stopping before the bootstrap matters: it would clone lazy.nvim and plugins
+-- pinned for another nvim version onto hosts that never asked for them.
+if vim.env.NVIM_PROFILE == 'core' then
+  return
+end
 
 -- Bootstrap package manager if it's not already installed
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"

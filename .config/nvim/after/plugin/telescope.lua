@@ -1,5 +1,8 @@
+-- Skip without telescope (e.g. the plugin-free core profile)
+local ok, builtin = pcall(require, 'telescope.builtin')
+if not ok then return end
+
 local map = require('zhimsel.util').map
-local builtin = require('telescope.builtin')
 local actions = require('telescope.actions')
 
 -- mappings to be set in both Insert and Normal mode

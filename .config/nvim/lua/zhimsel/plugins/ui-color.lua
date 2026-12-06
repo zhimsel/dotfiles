@@ -20,6 +20,7 @@ return {
     priority = 888, -- load after main theme
     init = function()
       vim.g['airline_theme'] = "base16_eighties_custom" -- defined in autoload/airline/themes/
+      vim.opt.showmode = false -- airline shows the mode (--INSERT-- etc.)
     end,
     dependencies = {
       'tpope/vim-fugitive'
