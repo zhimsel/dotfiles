@@ -1,4 +1,6 @@
-local map = require('zhimsel.util').map
+local util = require('zhimsel.util')
+local map = util.map
+local cmd_or = util.cmd_or
 
 -- Set leader key to <space>
 vim.keymap.set("n", " ", "<Nop>", { silent = true, remap = false })
@@ -16,11 +18,11 @@ map('n', '<leader>r', '<cmd>redraw!<CR>', { silent = false })
 
 -------- Buffers, windows, and tabs --------
 
--- Switch windows more easily (using vim-tmux-navigator)
-map({ 'n', 't' }, [[<M-h>]], [[<cmd>TmuxNavigateLeft<CR>]])
-map({ 'n', 't' }, [[<M-j>]], [[<cmd>TmuxNavigateDown<CR>]])
-map({ 'n', 't' }, [[<M-k>]], [[<cmd>TmuxNavigateUp<CR>]])
-map({ 'n', 't' }, [[<M-l>]], [[<cmd>TmuxNavigateRight<CR>]])
+-- Switch windows more easily (using vim-tmux-navigator, else plain window moves)
+map({ 'n', 't' }, [[<M-h>]], cmd_or('TmuxNavigateLeft', 'wincmd h'))
+map({ 'n', 't' }, [[<M-j>]], cmd_or('TmuxNavigateDown', 'wincmd j'))
+map({ 'n', 't' }, [[<M-k>]], cmd_or('TmuxNavigateUp', 'wincmd k'))
+map({ 'n', 't' }, [[<M-l>]], cmd_or('TmuxNavigateRight', 'wincmd l'))
 
 -- Open new windows
 map({ 'n', 't' }, [[<C-w>-]], [[<cmd>sp<CR>]])
@@ -33,7 +35,7 @@ map({ 'n', 't' }, [[<C-w>+]], [[<cmd>vertical resize | resize<CR>]])
 map({ 'n', 't' }, [[<C-w>t]],     [[<cmd>tabnew<CR>]])
 map({ 'n', 't' }, [[<C-w>T]],     [[<cmd>tab split<CR>]])
 map({ 'n', 't' }, [[<C-w>tc]],    [[<cmd>tabclose<CR>]])
-map({ 'n', 't' }, [[<C-w><C-t>]], [[<cmd>Telescope telescope-tabs list_tabs<CR>]])
+map({ 'n', 't' }, [[<C-w><C-t>]], cmd_or('Telescope telescope-tabs list_tabs', 'tabs'))
 
 -- Switch the CWD to the directory of the open buffer
 map('n', [[<leader>cd]], [[:lcd %:p:h<CR>:pwd<CR>]])
@@ -101,7 +103,7 @@ end
 )
 
 -- Unmap the default CTRL-S (so it can be used by vim-surround)
-vim.keymap.del('i', '<c-s>')
+pcall(vim.keymap.del, 'i', '<c-s>')
 
 
 -------- Motion --------

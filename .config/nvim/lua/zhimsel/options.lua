@@ -19,7 +19,7 @@ vim.opt.viewoptions = { 'folds', 'cursor' } -- what to save in session files (an
 
 -- Status line
 vim.opt.cmdheight = 1 -- Height of the command bar
-vim.opt.showmode = false -- Disable --INSERT-- text in command line (it's reproduced in vim-airline)
+-- 'showmode' is turned off by vim-airline's spec, which shows the mode itself
 vim.opt.report = 0 -- tell us about changes
 vim.opt.shortmess:append({ I = true }) -- Disable welcome message
 vim.opt.showcmd = true -- show (partial) command in status line
@@ -89,5 +89,7 @@ vim.opt.splitright = true
 vim.opt.commentstring = "# %s"
 
 -- Use neovim-remote to avoid nested vim sessions within Terminal buffers
-vim.env.EDITOR = 'nvr --nostart'
-vim.env.GIT_EDITOR = 'nvr --nostart -cc split --remote-wait'
+if vim.fn.executable('nvr') == 1 then
+  vim.env.EDITOR = 'nvr --nostart'
+  vim.env.GIT_EDITOR = 'nvr --nostart -cc split --remote-wait'
+end
