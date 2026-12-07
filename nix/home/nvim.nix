@@ -24,7 +24,8 @@ in
       sideloadInitLua = true;
       # Appended to nvim's PATH, so a system copy wins where there is one:
       # lazy.nvim clones with git; treesitter parsers and telescope-fzf-native
-      # compile (cc, make); Mason installs servers with node, python and unzip.
+      # compile (cc, make); Mason installs servers with node, python and unzip;
+      # markdown-preview.nvim builds with yarn.
       extraPackages = with pkgs; [
         curl
         git
@@ -36,6 +37,7 @@ in
         stdenv.cc
         unzip
         wget
+        yarn
       ];
     };
 
