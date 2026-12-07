@@ -11,7 +11,7 @@ Keep this file updated as the repo changes.
 ## Layout and git
 
 - On `main`, the work tree is the home directory itself (`GIT_DIR=~/.git_dotfiles`, `GIT_WORK_TREE=~`), so every file at the repo root lands in `~`.
-  The `nix-refactor` branch moves to a normal clone that home-manager links from; until that lands on `main`, files that must not appear in `~` (this file, `CLAUDE.md`, `.claude/`) stay off `main`, and home-manager must never link them into `~`.
+  The `nix-refactor` branch moves to a normal clone that home-manager links from; until that lands on `main`, files that must not appear in `~` (this file, `CLAUDE.md`, `.claude/`, `flake.nix`, `flake.lock`, `nix/`) stay off `main`, and home-manager must never link them into `~`.
 - `.gitignore` is `*`: add new files with `git add -f`.
 - Commit subjects start with the area, then a capitalized summary: `vim: Fix …`, `zsh: Add …`, `git: …`, `refactor: …`.
   Aim for about 50 characters, and wrap bodies at about 72.
@@ -19,11 +19,21 @@ Keep this file updated as the repo changes.
 - Attribution: the owner is author and committer (their git config; commits are GPG-signed).
   The trailer is `Co-Authored-By: AGENT_NAME_HERE <email>`; no session links.
 
+## Nix (home-manager)
+
+- `flake.nix` exports `homeModules.default` ([nix/home/](nix/home/)): generic modules that install what this config needs and link it into `~`.
+  Private, per-host settings (which parts are on, where the checkout is) live in the consuming home-manager config, not here.
+- Options live under `dotfiles.*`: `dotfiles.checkout` (absolute path of the checkout), `dotfiles.<part>.enable`.
+- Config that changes often is live: `config.lib.dotfiles.live "<path>"` links `~/<path>` to the checkout (out of the Nix store), so edits apply without a rebuild.
+  Stable config may be managed by home-manager instead.
+- nvim is held at 0.11 by the `nixpkgs-nvim` input for the plugin pins; move it with the pins.
+- Format Nix files with `nixfmt` (`nix run nixpkgs#nixfmt-tree`).
+
 ## nvim
 
 - `lua/zhimsel/core.lua` (options, key maps, autocommands) must stay plugin-free: `init.lua` loads it first and stops there when `NVIM_PROFILE=core` (hosts without plugins), before the lazy.nvim bootstrap.
   A key map that needs a plugin falls back when it's missing (`util.cmd_or`); plugin settings go in that plugin's spec; `after/plugin/` files return early without their plugin.
-- Plugins come from lazy.nvim with one shared `lazy-lock.json`.
+- Plugins come from lazy.nvim with one shared, tracked `lazy-lock.json`; without it, lazy.nvim installs every plugin at its newest commit, which breaks the config.
   A plugin wanted on only some machines uses `cond`, not `enabled = false`, so it stays in the lock everywhere.
 - Live configs find their sibling files from their own real path, never through `~`, so they work through symlinks and straight from a checkout.
 
