@@ -44,9 +44,9 @@ return {
   -- Highlighting, folding, indenting
   {
     'nvim-treesitter/nvim-treesitter',
-    build = function()
-      vim.cmd(':TSUpdate')
-    end,
+    -- A ':' command, not a function: lazy.nvim loads the plugin first only for
+    -- commands, so a function can't see :TSUpdate on a fresh install.
+    build = ':TSUpdate',
     config = function()
       require 'nvim-treesitter.configs'.setup {
         sync_install = false,
