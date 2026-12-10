@@ -27,6 +27,7 @@ Keep this file updated as the repo changes.
 - Config that changes often is live: `config.lib.dotfiles.live "<path>"` links `~/<path>` to the checkout (out of the Nix store), so edits apply without a rebuild.
   Stable config may be managed by home-manager instead.
 - nvim is held at 0.11 by the `nixpkgs-nvim` input for the plugin pins; move it with the pins.
+- `dotfiles.plasma` (Linux, KDE Plasma 6) declares desktop settings with plasma-manager (`overrideConfig` off: settings it doesn't declare stay as they are); apps it needs that nixpkgs lacks are packaged in [nix/pkgs/](nix/pkgs/).
 - Format Nix files with `nixfmt` (`nix run nixpkgs#nixfmt-tree`).
 
 ## nvim
