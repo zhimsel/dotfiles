@@ -1,8 +1,8 @@
 # Terminal emulators on trial (Ghostty, kitty, Alacritty), configured alike from one
 # palette and font so the comparison is about the terminals themselves.
-# Palette: base16 Solar Flare, as Konsole and iTerm2 used; ANSI 7 ("white") is
-# base06 (near-white, as on iTerm2) rather than base16's base05, which made
-# white-on-color text illegible.
+# Palette: base16 Solar Flare, as Konsole and iTerm2 used, with base16's own ANSI 7
+# (base05, Konsole's choice; iTerm2's near-white base06 was considered, Zach
+# 2026-12-09). Programs drawing white on a color (tig) are themed per program.
 {
   config,
   lib,
@@ -30,7 +30,7 @@ let
     "0E" = "a363d5";
     "0F" = "d73c9a";
   };
-  # ANSI 0-15 (base16-shell's mapping, with ANSI 7 as above).
+  # ANSI 0-15 (base16-shell's mapping).
   ansi = map (b: base.${b}) [
     "00"
     "08"
@@ -39,7 +39,7 @@ let
     "0D"
     "0E"
     "0C"
-    "06"
+    "05"
     "03"
     "08"
     "0B"
