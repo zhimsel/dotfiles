@@ -119,13 +119,14 @@
   wtl = worktree list
 
   # GitHub
-  pr  = "!hub pull-request -o"  # create PR in browser
+  pr  = "!gh pr create --web"  # create PR in browser
   pco = "!gh pr checkout $(gh pr list 2>/dev/null | fzf +m | awk '{print $1}')"  # fuzzy search PRs to check out
   pgo = "!gh pr view $(gh pr list 2>/dev/null | fzf +m | awk '{print $1}')"  # fuzzy search PRs to check out
-  bgo = "!hub browse -- compare/$(git symbolic-ref --short HEAD)"  # open branch on Github in browser
-  bc  = "!hub browse -c -- compare/$(git symbolic-ref --short HEAD)"  # copy branch URL to clipboard
-  cgo = "!hub browse -- commit/$(git rev-parse HEAD)"  # open commit on Github in browser
-  cc  = "!hub browse -c -- commit/$(git rev-parse HEAD)"  # copy Github commit link to clipboard
+  # gh browse can't open a compare page, so build its URL (hub is retired).
+  bgo = "!f() { u=\"$(gh repo view --json url -q .url)/compare/$(git symbolic-ref --short HEAD)\"; command -v xdg-open >/dev/null && xdg-open \"$u\" || open \"$u\"; }; f"  # open branch on Github in browser
+  bc  = "!echo \"$(gh repo view --json url -q .url)/compare/$(git symbolic-ref --short HEAD)\" | yank"  # copy branch URL to clipboard
+  cgo = "!gh browse $(git rev-parse HEAD)"  # open commit on Github in browser
+  cc  = "!gh browse --no-browser $(git rev-parse HEAD) | yank"  # copy Github commit link to clipboard
 
   # branch management
   pbr   = "!f() { git push -u ${1:-origin} HEAD; }; f" # push branch and set upstream
