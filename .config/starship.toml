@@ -1,0 +1,63 @@
+# Ported from the spaceship prompt (2026-12): same sections, symbols and
+# colors, minus bold (spaceship v4 couldn't drop it).
+#   user at host in dir on branch [status] took 3s
+#   ↳ 1 [2] ❯
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = """
+$username$hostname${env_var.SSH_CONNECTION}$directory$git_branch$git_state$git_status$cmd_duration\
+$line_break\
+$status$jobs$character"""
+add_newline = true
+
+# Shown only over SSH or as another user, as spaceship did.
+[username]
+style_user = "green"
+style_root = "red"
+format = "[$user]($style) "
+
+[hostname]
+style = "yellow"
+format = "at [$hostname]($style) "
+
+# "in" before the directory only when user and host lead the line (over SSH), as
+# spaceship did: this prints the word, not the variable, whenever it's set.
+[env_var.SSH_CONNECTION]
+format = "in "
+
+[directory]
+style = "blue"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " ro"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+style = "purple"
+format = "on [$branch]($style) "
+
+[git_status]
+style = "red"
+diverged = "⇡⇣"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[cmd_duration]
+style = "yellow"
+format = "took [$duration]($style) "
+
+[status]
+disabled = false
+style = "red"
+format = "[↳ $status]($style) "
+
+[jobs]
+style = "yellow"
+symbol = ""
+number_threshold = 1
+format = '[\[$number\]]($style) '
+
+# vi mode: ❯ inserting, ❮ in command mode; the exit code shows in `status`.
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](green)"
+vimcmd_symbol = "[❮](green)"
