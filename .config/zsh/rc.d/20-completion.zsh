@@ -8,7 +8,7 @@ zstyle ':completion:*' completer _complete _approximate
 
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'  # case/hyphen insensitive completion
 zstyle ':completion:*' special-dirs true
-zstyle ':completion:*' list-colors ''
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}  # also colors fzf-tab's file lists
 zstyle ':completion:*' show-completer true # show load status
 
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#) ([0-9a-z-]#)*=01;34=0=01'

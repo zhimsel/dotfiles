@@ -1,32 +1,11 @@
-# Set directory variables
-declare -A ZINIT
-ZINIT[HOME_DIR]="${ZSH_DATA_DIR}/zinit"
-ZINIT[BIN_DIR]="${ZINIT[HOME_DIR]}/bin"
+# Plugins come from Nix: home-manager (dotfiles.zsh) writes where it put them,
+# pinned with everything else, instead of zinit cloning each one's newest commit.
+# Without that file (a host without home-manager) the shell runs without them.
+typeset -gA zsh_plugins
+[[ -r "${ZSH_DATA_DIR}/nix-plugins.zsh" ]] && source "${ZSH_DATA_DIR}/nix-plugins.zsh"
 
-# "Install" zinit if it's not already
-if [[ ! -d "${ZINIT[BIN_DIR]}/.git" ]]; then
-  if [[ ! -d "${ZINIT[BIN_DIR]}" ]]; then
-    mkdir -p "$(dirname ${ZINIT[BIN_DIR]})"
-  fi
-  if confirm "zinit not found! Do you want to install it?"; then
-    git clone https://github.com/zdharma-continuum/zinit.git "${ZINIT[BIN_DIR]}"
-  fi
-fi
-
-# Load zinit
-source "${ZINIT[BIN_DIR]}/zinit.zsh"
-autoload -Uz _zinit
-(( ${+_comps} )) && _comps[zinit]=_zinit
-
-# Load plugins
-
-zinit ice pick'zsh/fzf-zsh-completion.sh'
-zinit light "lincheney/fzf-tab-completion"
-
-zinit light "RobSis/zsh-completion-generator"
-
-zinit ice pick'spaceship.zsh'
-zinit light "spaceship-prompt/spaceship-prompt"
-zinit light "spaceship-prompt/spaceship-vi-mode"
-
-zinit light "zsh-users/zsh-completions"
+# Load a plugin by name, if this host has it; the rc files call it where each
+# plugin's load order requires (e.g. after compinit).
+plugin() {
+  [[ -n ${zsh_plugins[$1]} ]] && source "${zsh_plugins[$1]}"
+}
