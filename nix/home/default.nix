@@ -4,5 +4,6 @@
   imports = [
     ./live.nix
     (import ./nvim.nix { inherit inputs; })
+    (import ./plasma.nix { inherit inputs; })
   ];
 }

@@ -1,0 +1,366 @@
+# KDE Plasma 6, declared with plasma-manager: shortcuts, window placement, input,
+# power, look. Settings not declared here stay as Plasma or the user left them
+# (plasma-manager's overrideConfig is off: on, it deletes KDE's config files on every
+# activation). Changes apply at the next login, not live.
+{ inputs }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  cfg = config.dotfiles.plasma;
+  kwin-rectangle = pkgs.callPackage ../pkgs/kwin-rectangle.nix { };
+
+  # Keys pressed through ydotool (Linux input event codes).
+  ctrl = 29;
+  shift = 42;
+  tab = 15;
+  t = 20;
+  w = 17;
+  press =
+    codes:
+    "ydotool key ${lib.concatMapStringsSep " " (c: "${toString c}:1") codes} ${
+      lib.concatMapStringsSep " " (c: "${toString c}:0") (lib.reverseList codes)
+    }";
+in
+{
+  imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
+
+  options.dotfiles.plasma = {
+    enable = lib.mkEnableOption "the KDE Plasma desktop settings";
+    terminal = lib.mkOption {
+      type = lib.types.str;
+      default = "konsole";
+      description = "Command that opens a terminal (Meta+T).";
+    };
+    terminalTmux = lib.mkOption {
+      type = lib.types.str;
+      default = "konsole -e tmux -u";
+      description = "Command that opens a terminal running tmux (Meta+Shift+T).";
+    };
+    gestures.enable = lib.mkEnableOption ''
+      three-finger touchpad swipes for browser tabs, through fusuma and ydotool.
+      Needs the system's ydotool daemon (NixOS `programs.ydotool`) and membership in
+      the `input` and `ydotool` groups'';
+  };
+
+  config = lib.mkIf cfg.enable {
+    home.packages = [
+      kwin-rectangle
+      pkgs.kdePackages.dynamic-workspaces
+      pkgs.nerd-fonts.roboto-mono
+    ];
+    fonts.fontconfig.enable = true;
+
+    programs.plasma = {
+      enable = true;
+
+      workspace.lookAndFeel = "org.kde.breezedark.desktop";
+      fonts.fixedWidth = {
+        family = "RobotoMono Nerd Font Mono";
+        pointSize = 12;
+      };
+
+      input.keyboard = {
+        layouts = [ { layout = "us"; } ];
+        options = [ "caps:escape_shifted_compose" ];
+        repeatDelay = 200;
+        repeatRate = 25;
+      };
+
+      kwin.nightLight = {
+        enable = true;
+        mode = "constant";
+        temperature.night = 5500;
+      };
+
+      kscreenlocker = {
+        autoLock = true;
+        timeout = 10;
+        lockOnResume = true;
+      };
+
+      session = {
+        general.askForConfirmationOnLogout = true;
+        sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
+      };
+
+      powerdevil = {
+        AC = {
+          dimDisplay.idleTimeout = 300;
+          turnOffDisplay.idleTimeout = 900;
+          autoSuspend = {
+            action = "sleep";
+            idleTimeout = 14400;
+          };
+          whenSleepingEnter = "standbyThenHibernate";
+          whenLaptopLidClosed = "sleep";
+          inhibitLidActionWhenExternalMonitorConnected = true;
+          powerButtonAction = "showLogoutScreen";
+        };
+        battery = {
+          dimDisplay.idleTimeout = 300;
+          turnOffDisplay.idleTimeout = 600;
+          autoSuspend = {
+            action = "sleep";
+            idleTimeout = 900;
+          };
+          whenSleepingEnter = "standbyThenHibernate";
+          whenLaptopLidClosed = "sleep";
+          inhibitLidActionWhenExternalMonitorConnected = true;
+          powerButtonAction = "showLogoutScreen";
+        };
+        lowBattery = {
+          dimDisplay.idleTimeout = 120;
+          turnOffDisplay.idleTimeout = 240;
+          autoSuspend = {
+            action = "sleep";
+            idleTimeout = 300;
+          };
+          whenSleepingEnter = "standbyThenHibernate";
+          whenLaptopLidClosed = "hibernate";
+          powerButtonAction = "showLogoutScreen";
+        };
+      };
+
+      panels = [
+        {
+          location = "top";
+          height = 32;
+          floating = false;
+          widgets = [
+            "org.kde.plasma.kickoff"
+            "org.kde.plasma.pager"
+            {
+              iconTasks.launchers = [
+                "applications:todoist.desktop"
+                "applications:org.kde.dolphin.desktop"
+                "applications:firefox.desktop"
+                "applications:spotify.desktop"
+                "applications:obsidian.desktop"
+              ];
+            }
+            "org.kde.plasma.panelspacer"
+            {
+              systemMonitor = {
+                title = "System";
+                displayStyle = "org.kde.ksysguard.linechart";
+                sensors = [
+                  {
+                    name = "cpu/all/usage";
+                    color = "61,174,233";
+                    label = "CPU";
+                  }
+                  {
+                    name = "memory/physical/usedPercent";
+                    color = "246,116,0";
+                    label = "Memory";
+                  }
+                ];
+              };
+            }
+            { systemTray = { }; }
+            { digitalClock = { }; }
+          ];
+        }
+      ];
+
+      # Keyboard-first window management. Unlisted shortcuts keep KDE's defaults;
+      # `[ ]` unbinds one (defaults that would collide with these, or unused).
+      shortcuts = {
+        kwin = {
+          # Placement (kwin-rectangle): thirds on Q/W/E, halves on A/S/D (S centered),
+          # two-thirds on Z/X/C; six columns with Ctrl for the ultrawide.
+          "Rectangle: Third: (1) First" = "Meta+Q";
+          "Rectangle: Third: (2) Second" = "Meta+W";
+          "Rectangle: Third: (3) Third" = "Meta+E";
+          "Rectangle: Half: (2) Left" = "Meta+A";
+          "Rectangle: Half: (1) Center (Vertical)" = "Meta+S";
+          "Rectangle: Half: (2) Right" = "Meta+D";
+          "Rectangle: Two Thirds: (1) Left" = "Meta+Z";
+          "Rectangle: Two Thirds: (2) Center" = "Meta+X";
+          "Rectangle: Two Thirds: (3) Right" = "Meta+C";
+          "Rectangle: Maximize" = "Meta+F";
+          "Rectangle: Column Sixth: (1)" = "Meta+Ctrl+Q";
+          "Rectangle: Column Sixth: (2)" = "Meta+Ctrl+W";
+          "Rectangle: Column Sixth: (3)" = "Meta+Ctrl+E";
+          "Rectangle: Column Sixth: (4)" = "Meta+Ctrl+A";
+          "Rectangle: Column Sixth: (5)" = "Meta+Ctrl+S";
+          "Rectangle: Column Sixth: (6)" = "Meta+Ctrl+D";
+
+          # Focus, vim-style.
+          "Switch Window Left" = "Meta+H";
+          "Switch Window Down" = "Meta+J";
+          "Switch Window Up" = "Meta+K";
+          "Switch Window Right" = "Meta+L";
+
+          # Desktops (created and removed by dynamic-workspaces); the mouse's thumb
+          # gestures send Meta+Shift+A/D (logiops, in the host config).
+          "Switch to Desktop 1" = "Meta+1";
+          "Switch to Desktop 2" = "Meta+2";
+          "Switch to Desktop 3" = "Meta+3";
+          "Switch to Desktop 4" = "Meta+4";
+          "Switch to Desktop 5" = "Meta+5";
+          "Switch One Desktop to the Left" = "Meta+Shift+A";
+          "Switch One Desktop to the Right" = "Meta+Shift+D";
+          "Window One Desktop to the Left" = "Meta+Shift+Q";
+          "Window One Desktop to the Right" = "Meta+Shift+E";
+          "Switch One Desktop Up" = [ ];
+          "Switch One Desktop Down" = [ ];
+          "Window One Desktop Up" = [ ];
+          "Window One Desktop Down" = [ ];
+
+          "Window to Next Screen" = "Meta+R";
+          "Window to Previous Screen" = [ ];
+          "Window Close" = "Alt+W";
+          "Window Minimize" = "Meta+`";
+          "Overview" = "Meta+Shift+W";
+          "Show Desktop" = "Meta+Shift+S";
+
+          # Freed for the bindings above, or unused.
+          "Expose" = [ ];
+          "ExposeAll" = [ ];
+          "ExposeClass" = [ ];
+          "Grid View" = [ ];
+          "Edit Tiles" = [ ];
+          "Kill Window" = [ ];
+          "Activate Window Demanding Attention" = [ ];
+          "Window Quick Tile Left" = [ ];
+          "Window Quick Tile Right" = [ ];
+          "Window Quick Tile Top" = [ ];
+          "Window Quick Tile Bottom" = [ ];
+          "Window Maximize" = [ ];
+          "Window Operations Menu" = [ ];
+          "Walk Through Windows Alternative" = [ ];
+          "Walk Through Windows Alternative (Reverse)" = [ ];
+          "MoveMouseToCenter" = [ ];
+          "MoveMouseToFocus" = [ ];
+          "Suspend Compositing" = [ ];
+          "view_actual_size" = [ ];
+        };
+        ksmserver = {
+          "Lock Session" = [
+            "Screensaver"
+            "Ctrl+Alt+L"
+          ];
+          # Alt+F4 used to log out without asking (desktop.md W9).
+          "Log Out" = [ ];
+          "Log Out Without Confirmation" = [ ];
+        };
+        # Meta+Ctrl+Alt+Z: the ZSA keyboard's mute key.
+        kmix.mic_mute = [
+          "Microphone Mute"
+          "Meta+Volume Mute"
+          "Meta+Ctrl+Alt+Z"
+        ];
+        "KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = [ ];
+        # Meta+V is for vim-anywhere.
+        plasmashell."show-on-mouse-pos" = [ ];
+        "org.kde.spectacle.desktop" = {
+          _launch = "Print";
+          RecordRegion = "Meta+Shift+R";
+          # Its default Meta+Shift+S is Show Desktop here.
+          RectangularRegionScreenShot = "Meta+Shift+Print";
+        };
+        "org.kde.dolphin.desktop"._launch = "Meta+G";
+        "firefox.desktop" = {
+          new-window = "Meta+B";
+          new-private-window = "Meta+Shift+B";
+        };
+        "org.kde.plasma.emojier.desktop"._launch = [
+          "Meta+."
+          "Meta+Alt+Space"
+        ];
+      };
+
+      hotkeys.commands = {
+        terminal = {
+          name = "Terminal";
+          key = "Meta+T";
+          command = cfg.terminal;
+        };
+        terminal-tmux = {
+          name = "Terminal (tmux)";
+          key = "Meta+Shift+T";
+          command = cfg.terminalTmux;
+        };
+      };
+
+      configFile = {
+        kwinrc = {
+          Plugins = {
+            kwin-rectangleEnabled = true;
+            dynamic_workspacesEnabled = true;
+          };
+          Script-kwin-rectangle = {
+            InnerPadding = 0;
+            OuterPadding = 0;
+          };
+        };
+        # Animations at double speed.
+        kdeglobals = {
+          KDE.AnimationDurationFactor = 0.5;
+          General.BrowserApplication = "firefox.desktop";
+          "KFileDialog Settings" = {
+            "View Style" = "Detail";
+            "Show hidden files" = true;
+            "Sort by" = "Date";
+          };
+        };
+        baloofilerc."Basic Settings"."Indexing-Enabled" = false;
+        krunnerrc.Plugins = {
+          baloosearchEnabled = false;
+          webshortcutsEnabled = false;
+          krunner_appstreamEnabled = false;
+        };
+        klipperrc.General = {
+          MaxClipItems = 1000;
+          SaveImages = true;
+        };
+      };
+    };
+
+    xdg.mimeApps = {
+      enable = true;
+      defaultApplications =
+        lib.genAttrs [ "text/html" "x-scheme-handler/http" "x-scheme-handler/https" ] (_: "firefox.desktop")
+        // lib.genAttrs [ "image/png" "image/jpeg" "image/gif" "image/webp" "image/svg+xml" ] (
+          _: "org.kde.gwenview.desktop"
+        )
+        // {
+          "application/pdf" = "org.kde.okular.desktop";
+        };
+    };
+
+    # Browser tabs by three-finger swipe (Plasma 6.8 can't map gestures to keys;
+    # its own gestures use four fingers).
+    services.fusuma = lib.mkIf cfg.gestures.enable {
+      enable = true;
+      settings.swipe."3" = {
+        left.command = press [
+          ctrl
+          shift
+          tab
+        ];
+        right.command = press [
+          ctrl
+          tab
+        ];
+        up.command = press [
+          ctrl
+          t
+        ];
+        down.command = press [
+          ctrl
+          w
+        ];
+      };
+      extraPackages = [ pkgs.ydotool ];
+    };
+    systemd.user.services.fusuma = lib.mkIf cfg.gestures.enable {
+      Service.Environment = [ "YDOTOOL_SOCKET=/run/ydotoold/socket" ];
+    };
+  };
+}

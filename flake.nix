@@ -5,6 +5,10 @@
     # nvim 0.11.6, the last 0.11 in nixpkgs: the plugin pins in lazy-lock.json break
     # on 0.12. Drop it when the config moves to 0.12.
     nixpkgs-nvim.url = "github:NixOS/nixpkgs/832efc09b4caf6b4569fbf9dc01bec3082a00611";
+
+    # Declarative KDE Plasma settings (dotfiles.plasma). Consumers should point its
+    # nixpkgs and home-manager at their own (`inputs.plasma-manager.follows`).
+    plasma-manager.url = "github:nix-community/plasma-manager";
   };
 
   outputs = inputs: {
