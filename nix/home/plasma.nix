@@ -13,6 +13,11 @@ let
   cfg = config.dotfiles.plasma;
   kwin-rectangle = pkgs.callPackage ../pkgs/kwin-rectangle.nix { };
 
+  # A scratch file in nvim, for text to paste elsewhere (Meta+V).
+  vim-anywhere = pkgs.writeShellScriptBin "vim-anywhere" ''
+    exec nvim "/tmp/vim-anywhere_$(date -Iseconds).txt"
+  '';
+
   # Keys pressed through ydotool (Linux input event codes).
   ctrl = 29;
   shift = 42;
@@ -33,12 +38,13 @@ in
     terminal = lib.mkOption {
       type = lib.types.str;
       default = "konsole";
-      description = "Command that opens a terminal (Meta+T).";
+      description = "Command that opens a terminal (Meta+T; Dolphin's Open Terminal Here).";
     };
-    terminalTmux = lib.mkOption {
+    terminalRun = lib.mkOption {
       type = lib.types.str;
-      default = "konsole -e tmux -u";
-      description = "Command that opens a terminal running tmux (Meta+Shift+T).";
+      default = "konsole -e";
+      example = "ghostty -e";
+      description = "Prefix that opens a terminal running a command (tmux on Meta+Shift+T, vim-anywhere on Meta+V).";
     };
     gestures.enable = lib.mkEnableOption ''
       three-finger touchpad swipes for browser tabs, through fusuma and ydotool.
@@ -49,6 +55,7 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = [
       kwin-rectangle
+      vim-anywhere
       pkgs.kdePackages.dynamic-workspaces
       pkgs.nerd-fonts.roboto-mono
     ];
@@ -284,8 +291,22 @@ in
         terminal-tmux = {
           name = "Terminal (tmux)";
           key = "Meta+Shift+T";
-          command = cfg.terminalTmux;
+          command = "${cfg.terminalRun} tmux -u";
         };
+        vim-anywhere = {
+          name = "vim-anywhere";
+          key = "Meta+V";
+          command = "${cfg.terminalRun} ${lib.getExe vim-anywhere}";
+        };
+      };
+
+      # Dolphin's global view (GlobalViewProps above).
+      dataFile."dolphin/view_properties/global/.directory".Dolphin = {
+        ViewMode = 1; # details
+        HiddenFilesShown = true;
+        SortRole = "modificationtime";
+        SortOrder = 1; # descending
+        SortFoldersFirst = true;
       };
 
       configFile = {
@@ -302,7 +323,10 @@ in
         # Animations at double speed.
         kdeglobals = {
           KDE.AnimationDurationFactor = 0.5;
-          General.BrowserApplication = "firefox.desktop";
+          General = {
+            BrowserApplication = "firefox.desktop";
+            TerminalApplication = cfg.terminal;
+          };
           "KFileDialog Settings" = {
             "View Style" = "Detail";
             "Show hidden files" = true;
@@ -315,6 +339,8 @@ in
           webshortcutsEnabled = false;
           krunner_appstreamEnabled = false;
         };
+        # One view for every folder: details, hidden files shown, newest first.
+        dolphinrc.General.GlobalViewProps = true;
         klipperrc.General = {
           MaxClipItems = 1000;
           SaveImages = true;
