@@ -1,1 +1,4 @@
-*
+# Private, per-machine overrides beside the live config: never in this public repo.
+*.local.*
+# nix build output links
+/result*
