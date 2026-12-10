@@ -16,6 +16,7 @@ export MANPAGER='nvim -c "Man!"'
 # Set default settings for shell utilities
 export LESS="-R --mouse --wheel-lines=3 $LESS"
 export AWS_PAGER="" # disable pager for output
+export PYTHONDONTWRITEBYTECODE=1  # no __pycache__ litter in checkouts
 
 # If on MacOS, use a graphical prompt for entering sudo passwords.
 # This is needed especially for :SudoWrite in nvim.
