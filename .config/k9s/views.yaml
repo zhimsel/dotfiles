@@ -1,0 +1,28 @@
+views:
+  v1/nodes:
+    sortColumn: GROUP:asc
+    columns:
+      - AGE
+      - NAME
+      - STATUS
+      - TAINTS
+      - VERSION
+      - ROLE
+
+  v1/pods:
+    sortColumn: AGE:asc
+    columns:
+      - AGE
+      - NAMESPACE
+      - NAME
+      - 'DS:.metadata.ownerReferences // [] | any(.kind == "DaemonSet") | if . then "●" else "" end'
+      - READY
+      - RESTARTS
+      - STATUS
+      - CPU
+      - '%CPU/R'
+      - '%CPU/L'
+      - MEM
+      - '%MEM/R'
+      - '%MEM/L'
+      - NODE
