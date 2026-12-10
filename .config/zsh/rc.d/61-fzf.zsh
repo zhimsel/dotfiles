@@ -1,7 +1,11 @@
-# Must be loaded after FZF completions and keybindings are sourced (e.g. in a local 60-fzf.zsh)
+# fzf's key bindings (ctrl-t, ctrl-r, alt-c) and widgets, unless a local file
+# (e.g. 60-fzf.local.zsh) already loaded a system copy.
+if ! (( $+functions[__fzfcmd] )) && (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
 
 # Only set these if fzf is actually loaded
-if which __fzfcmd >/dev/null; then
+if (( $+functions[__fzfcmd] )); then
 
   # Use tmux panes, if not already explicitly disabled {{{
   export FZF_TMUX="${FZF_TMUX:-1}"
@@ -25,14 +29,13 @@ if which __fzfcmd >/dev/null; then
   bindkey '^G' fzf-git-file-widget
   # }}}
 
-  # Use tab-tab to use fzf for all arg completions {{{
-  export FZF_COMPLETION_TRIGGER=''  # turn off '**' completion
-  bindkey '^I' expand-or-complete  # default zsh completion
-  bindkey '^I^I' fzf_completion  # completion piped through fzf
-  # }}}
-
-  # Set fzf-tab-completion options {{{
-  zstyle ':completion:*' fzf-search-display true  # search display-strings by default
-  # }}}
-
 fi
+
+# fzf-tab (loaded after compinit) replaces the completion menu on tab {{{
+# It shows the group descriptions this format produces, and wants the menu off.
+zstyle ':completion:*:descriptions' format '[%d]'
+zstyle ':completion:*' menu no
+zstyle ':fzf-tab:*' switch-group '<' '>'
+# Inside tmux, complete in a popup rather than below the prompt.
+[[ -n $TMUX ]] && zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
+# }}}

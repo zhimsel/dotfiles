@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # Update dotfiles plugins
-local targets="${@:-dot vim zsh sub}"
+local targets="${@:-dot vim sub}"
 
 [[ $targets =~ "dot" ]] \
   && (dot && git fetch && git merge)
@@ -9,8 +9,7 @@ local targets="${@:-dot vim zsh sub}"
 [[ $targets =~ "vim" ]] \
   && (nodot && nvim -c 'autocmd User VeryLazy Lazy! sync')
 
-[[ $targets =~ "zsh" ]] \
-  && (nodot && zsh -ic "zinit update --all")
+# zsh's plugins come from Nix now: they update with the flake that pins them.
 
 [[ $targets =~ "sub" ]] \
   && (dot && echo "Updating submodules..." && git subf)
