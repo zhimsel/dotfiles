@@ -12,7 +12,8 @@ Keep this file updated as the repo changes.
 
 - On `main`, the work tree is the home directory itself (`GIT_DIR=~/.git_dotfiles`, `GIT_WORK_TREE=~`), so every file at the repo root lands in `~`.
   The `nix-refactor` branch moves to a normal clone that home-manager links from; until that lands on `main`, files that must not appear in `~` (this file, `CLAUDE.md`, `.claude/`, `flake.nix`, `flake.lock`, `nix/`) stay off `main`, and home-manager must never link them into `~`.
-- `.gitignore` is `*`: add new files with `git add -f`.
+- On `main`, `.gitignore` is `*` (the work tree is `~`): add new files there with `git add -f`.
+  On `nix-refactor` it ignores only private `*.local.*` files and `nix build` output.
 - Commit subjects start with the area, then a capitalized summary: `vim: Fix …`, `zsh: Add …`, `git: …`, `refactor: …`.
   Aim for about 50 characters, and wrap bodies at about 72.
 - Commit descriptions should say "why", not "what" (the diff already does that), unless providing a simple overview of a complex change.
