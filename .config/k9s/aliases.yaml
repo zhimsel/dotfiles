@@ -1,0 +1,15 @@
+aliases:
+  dp: deployments
+  sec: v1/secrets
+  jo: jobs
+  cr: clusterroles
+  crb: clusterrolebindings
+  ro: roles
+  rb: rolebindings
+  np: networkpolicies
+  ns: namespaces
+  po: pods
+  pod: pods
+  dep: deployments
+  node: nodes
+  no: nodes
