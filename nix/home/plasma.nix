@@ -245,7 +245,7 @@ in
             "Screensaver"
             "Ctrl+Alt+L"
           ];
-          # Alt+F4 used to log out without asking (desktop.md W9).
+          # Alt+F4 used to log out without asking (randir's desktop decisions: "Alt+F4 → Log Out Without Confirmation").
           "Log Out" = [ ];
           "Log Out Without Confirmation" = [ ];
         };
