@@ -76,11 +76,20 @@ alias tfr='tf refresh'
 
 # Arch Linux (uses `yay` AUR wrapper) {{{
 
-alias pacman='s pacman'
-alias pacdiff='s pacdiff'
-alias pacs="yay -Slq | fzf -m --preview 'pacman -Si {1}' | xargs -ro yay -S"  # fzf-based package search and install
-alias pacman-rank-mirrors="s reflector --verbose --country 'United States' --protocol https --sort rate --age 24 --latest 15 --number 5 --save /etc/pacman.d/mirrorlist"
-alias pacman-clean-orphans='echo "Found orphans:"; yay -Qqdt && echo; yay -Runs $(yay -Qqdt)'
+if (( $+commands[pacman] )); then
+  alias pacman='s pacman'
+  alias pacdiff='s pacdiff'
+  alias pacs="yay -Slq | fzf -m --preview 'pacman -Si {1}' | xargs -ro yay -S"  # fzf-based package search and install
+  alias pacman-rank-mirrors="s reflector --verbose --country 'United States' --protocol https --sort rate --age 24 --latest 15 --number 5 --save /etc/pacman.d/mirrorlist"
+  alias pacman-clean-orphans='echo "Found orphans:"; yay -Qqdt && echo; yay -Runs $(yay -Qqdt)'
+fi
+
+# }}}
+
+# Linux desktop {{{
+
+# macOS's `open`, for the same muscle memory.
+[[ $OSTYPE == linux* ]] && alias open='xdg-open'
 
 # }}}
 
