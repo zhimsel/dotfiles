@@ -32,6 +32,7 @@ bind generic gp view-grep
 bind generic gg move-first-line
 bind generic G  move-last-line
 bind main    G  move-last-line
+bind generic w :toggle wrap-lines
 
 # File actions
 bind generic ES !sops %(file)
