@@ -47,6 +47,9 @@ in
         git
         shellcheck
         tig
+        uv
+        # Claude Code's MCP servers
+        mcp-nixos
         # Kubernetes
         k9s
       ]
