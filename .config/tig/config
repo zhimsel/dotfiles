@@ -6,6 +6,9 @@ set main-view-id  = true
 set refresh-mode  = auto
 set diff-options  = -m
 
+# Author date is usually more useful than commit date
+set main-view-date-use-author = yes
+
 # Grep view
 set grep-view-file-name-display = auto
 
