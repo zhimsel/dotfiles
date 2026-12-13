@@ -201,6 +201,21 @@ in
     })
 
     (lib.mkIf cfg.konsole.enable {
+      # Text files open in nvim in the vim-anywhere profile's window.
+      xdg.desktopEntries.nvim-konsole = {
+        name = "Neovim (Konsole)";
+        exec = "konsole --profile vim-anywhere -e nvim %F";
+        icon = "nvim";
+        mimeType = [
+          "text/plain"
+          "text/markdown"
+        ];
+        noDisplay = true;
+      };
+      xdg.mimeApps.defaultApplications = lib.genAttrs [ "text/plain" "text/markdown" ] (
+        _: "nvim-konsole.desktop"
+      );
+
       programs.konsole =
         let
           common = {
