@@ -333,7 +333,24 @@ in
           Plugins = {
             kwin-rectangleEnabled = true;
             dynamic_workspacesEnabled = true;
+            desktopchangeosdEnabled = false;
           };
+          # Screen edges and corners do nothing; placement is by keyboard.
+          ElectricBorders = lib.genAttrs [
+            "Top"
+            "TopRight"
+            "Right"
+            "BottomRight"
+            "Bottom"
+            "BottomLeft"
+            "Left"
+            "TopLeft"
+          ] (_: "None");
+          # Overview's own corner (top left by default); 9 is none.
+          Effect-overview.BorderActivate = 9;
+          Windows.Placement = "Smart";
+          TabBox.LayoutName = "thumbnail_grid";
+          TabBoxAlternative.LayoutName = "thumbnail_grid";
           Script-kwin-rectangle = {
             InnerPadding = 0;
             OuterPadding = 0;
