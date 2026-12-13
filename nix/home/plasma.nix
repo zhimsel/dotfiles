@@ -146,7 +146,7 @@ in
                 "applications:org.kde.dolphin.desktop"
                 "applications:firefox.desktop"
                 "applications:spotify.desktop"
-                "applications:obsidian.desktop"
+                "applications:md.obsidian.Obsidian.desktop"
               ];
             }
             "org.kde.plasma.panelspacer"
@@ -166,6 +166,7 @@ in
                     label = "Memory";
                   }
                 ];
+                textOnlySensors = [ "cpu/all/averageTemperature" ];
               };
             }
             { systemTray = { }; }
@@ -234,6 +235,9 @@ in
           "Edit Tiles" = [ ];
           "Kill Window" = [ ];
           "Activate Window Demanding Attention" = [ ];
+          # Its Meta+` is Window Minimize here.
+          "Walk Through Windows of Current Application" = "Alt+`";
+          "Walk Through Windows of Current Application (Reverse)" = "Alt+~";
           "Window Quick Tile Left" = [ ];
           "Window Quick Tile Right" = [ ];
           "Window Quick Tile Top" = [ ];
@@ -262,9 +266,25 @@ in
           "Meta+Volume Mute"
           "Meta+Ctrl+Alt+Z"
         ];
-        "KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = [ ];
-        # Meta+V is for vim-anywhere.
-        plasmashell."show-on-mouse-pos" = [ ];
+        "KDE Keyboard Layout Switcher" = {
+          "Switch to Next Keyboard Layout" = [ ];
+          "Switch to Last-Used Keyboard Layout" = [ ];
+        };
+        # Its Meta+B opens Firefox here; the keyboard's own Battery key stays.
+        org_kde_powerdevil.powerProfile = "Battery";
+        # Meta+1–5 switch desktops (6–9 kept free for them), Meta+Q and Meta+A place windows, Meta+Shift+A
+        # switches desktops; activities and the panel/dashboard toggles go unused.
+        plasmashell =
+          lib.genAttrs (map (n: "activate task manager entry ${toString n}") (lib.range 1 10)) (_: [ ])
+          // {
+            "manage activities" = [ ];
+            "next activity" = [ ];
+            "previous activity" = [ ];
+            "cycle-panels" = [ ];
+            "show dashboard" = [ ];
+            # Meta+V is for vim-anywhere.
+            "show-on-mouse-pos" = [ ];
+          };
         "org.kde.spectacle.desktop" = {
           _launch = "Print";
           RecordRegion = "Meta+Shift+R";
@@ -383,7 +403,11 @@ in
           w
         ];
       };
-      extraPackages = [ pkgs.ydotool ];
+      # Replaces home-manager's default list, which fusuma needs for `uname`.
+      extraPackages = [
+        pkgs.ydotool
+        pkgs.coreutils
+      ];
     };
     systemd.user.services.fusuma = lib.mkIf cfg.gestures.enable {
       Service.Environment = [ "YDOTOOL_SOCKET=/run/ydotoold/socket" ];
