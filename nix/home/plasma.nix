@@ -284,7 +284,16 @@ in
           "Switch to Last-Used Keyboard Layout" = [ ];
         };
         # Its Meta+B opens Firefox here; the keyboard's own Battery key stays.
-        org_kde_powerdevil.powerProfile = "Battery";
+        org_kde_powerdevil = {
+          powerProfile = "Battery";
+          # Meta+Ctrl+Alt+K/L: the ZSA keyboard's power keys.
+          Sleep = [
+            "Sleep"
+            "Meta+Ctrl+Alt+K"
+          ];
+          "Turn Off Screen" = "Meta+Ctrl+Alt+L";
+        };
+        "org.kde.plasma-systemmonitor.desktop"._launch = "Ctrl+Esc";
         # Meta+1–5 switch desktops (6–9 kept free for them), Meta+Q and Meta+A place windows, Meta+Shift+A
         # switches desktops; activities and the panel/dashboard toggles go unused.
         plasmashell =
@@ -374,6 +383,8 @@ in
         # Animations at double speed.
         kdeglobals = {
           KDE.AnimationDurationFactor = 0.5;
+          # Alt+Del trashes too, in every KDE app.
+          Shortcuts.MoveToTrash = "Del; Alt+Del";
           General = {
             BrowserApplication = "firefox.desktop";
             TerminalApplication = cfg.terminal;
