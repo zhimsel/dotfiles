@@ -98,6 +98,8 @@ in
         autoLock = true;
         timeout = 10;
         lockOnResume = true;
+        # The password is asked for as soon as the screen locks.
+        passwordRequiredDelay = 0;
       };
 
       session = {
