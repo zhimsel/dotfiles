@@ -36,6 +36,10 @@ fi
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:*' switch-group '<' '>'
+# Keys as in nvim's pickers: Tab marks (and moves on), Ctrl-J/K move, Ctrl-A marks all.
+zstyle ':fzf-tab:*' fzf-bindings 'tab:toggle+down' 'btab:toggle+up' 'ctrl-j:down' 'ctrl-k:up' 'ctrl-a:toggle-all'
+# Otherwise a popup above the cursor turns Tab back into up/down.
+zstyle ':fzf-tab:*' popup-smart-tab no
 # Inside tmux, complete in a popup rather than below the prompt.
 [[ -n $TMUX ]] && zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
 # }}}
