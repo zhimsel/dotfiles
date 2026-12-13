@@ -48,6 +48,10 @@ in
         shellcheck
         tig
         uv
+        # For Claude Code's skills and hook scripts; websockets for one
+        # that talks to Home Assistant
+        (python3.withPackages (ps: [ ps.websockets ]))
+        nodejs
         # Claude Code's MCP servers
         mcp-nixos
         # Kubernetes
