@@ -395,6 +395,11 @@ in
             "Sort by" = "Date";
           };
         };
+        # 24-hour time (Plasma exports these to the session at login).
+        plasma-localerc.Formats = {
+          LANG = "en_US.UTF-8";
+          LC_TIME = "C";
+        };
         baloofilerc."Basic Settings"."Indexing-Enabled" = false;
         krunnerrc = {
           # Docked at the top, reopening on the last search, with history.
