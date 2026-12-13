@@ -75,6 +75,19 @@ in
         repeatRate = 25;
       };
 
+      # Window menu and app menu left; minimize and close right, no maximize
+      # (Meta+F maximizes). Open to change in the visual overhaul.
+      kwin.titlebarButtons = {
+        left = [
+          "more-window-actions"
+          "application-menu"
+        ];
+        right = [
+          "minimize"
+          "close"
+        ];
+      };
+
       kwin.nightLight = {
         enable = true;
         mode = "constant";
