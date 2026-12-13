@@ -6,6 +6,9 @@ set main-view-id  = true
 set refresh-mode  = auto
 set diff-options  = -m
 
+# Author date is usually more useful than commit date
+set main-view-date-use-author = yes
+
 # Grep view
 set grep-view-file-name-display = auto
 
@@ -32,6 +35,7 @@ bind generic gp view-grep
 bind generic gg move-first-line
 bind generic G  move-last-line
 bind main    G  move-last-line
+bind generic w :toggle wrap-lines
 
 # File actions
 bind generic ES !sops %(file)
