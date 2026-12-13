@@ -38,13 +38,13 @@ in
     terminal = lib.mkOption {
       type = lib.types.str;
       default = "konsole";
-      description = "Command that opens a terminal (Meta+T; Dolphin's Open Terminal Here).";
+      description = "Command that opens a terminal (Meta+Shift+T; Dolphin's Open Terminal Here).";
     };
     terminalRun = lib.mkOption {
       type = lib.types.str;
       default = "konsole -e";
       example = "ghostty -e";
-      description = "Prefix that opens a terminal running a command (tmux on Meta+Shift+T, vim-anywhere on Meta+V).";
+      description = "Prefix that opens a terminal running a command (tmux on Meta+T, vim-anywhere on Meta+V).";
     };
     gestures.enable = lib.mkEnableOption ''
       three-finger touchpad swipes for browser tabs, through fusuma and ydotool.
@@ -302,15 +302,16 @@ in
         ];
       };
 
+      # tmux on Meta+T, a plain shell on Meta+Shift+T, as on the old randir.
       hotkeys.commands = {
         terminal = {
           name = "Terminal";
-          key = "Meta+T";
+          key = "Meta+Shift+T";
           command = cfg.terminal;
         };
         terminal-tmux = {
           name = "Terminal (tmux)";
-          key = "Meta+Shift+T";
+          key = "Meta+T";
           command = "${cfg.terminalRun} tmux -u";
         };
         vim-anywhere = {
