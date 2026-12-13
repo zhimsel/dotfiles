@@ -256,6 +256,11 @@ in
         {
           enable = true;
           defaultProfile = "zsh";
+          # konsolerc, as on the old randir (its hidden menubar left out, Zach).
+          extraConfig.KonsoleWindow = {
+            RememberWindowSize = false;
+            ShowWindowTitleOnTitleBar = true;
+          };
           customColorSchemes = {
             base16-solar-flare = konsoleScheme "base16-solar-flare" base;
             base16-eighties = konsoleScheme "base16-eighties" eighties;
