@@ -20,8 +20,6 @@ let
 
   # Keys pressed through ydotool (Linux input event codes).
   ctrl = 29;
-  shift = 42;
-  tab = 15;
   t = 20;
   w = 17;
   press =
@@ -47,7 +45,7 @@ in
       description = "Prefix that opens a terminal running a command (tmux on Meta+T, vim-anywhere on Meta+V).";
     };
     gestures.enable = lib.mkEnableOption ''
-      three-finger touchpad swipes for browser tabs, through fusuma and ydotool.
+      three-finger touchpad swipes up/down for new/close browser tab, through fusuma and ydotool.
       Needs the system's ydotool daemon (NixOS `programs.ydotool`) and membership in
       the `input` and `ydotool` groups'';
   };
@@ -381,20 +379,12 @@ in
         };
     };
 
-    # Browser tabs by three-finger swipe (Plasma 6.8 can't map gestures to keys;
-    # its own gestures use four fingers).
+    # New and close browser tab by three-finger swipe up/down (Plasma 6.8 can't map
+    # gestures to keys).
     services.fusuma = lib.mkIf cfg.gestures.enable {
       enable = true;
+      # Left/right are gone: KWin 6.8 hardcodes them (3 and 4 fingers) to switch desktops.
       settings.swipe."3" = {
-        left.command = press [
-          ctrl
-          shift
-          tab
-        ];
-        right.command = press [
-          ctrl
-          tab
-        ];
         up.command = press [
           ctrl
           t
