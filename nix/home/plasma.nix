@@ -304,8 +304,8 @@ in
             "previous activity" = [ ];
             "cycle-panels" = [ ];
             "show dashboard" = [ ];
-            # Meta+V is for vim-anywhere.
-            "show-on-mouse-pos" = [ ];
+            # Meta+V, its default, is for vim-anywhere.
+            "show-on-mouse-pos" = "Ctrl+Alt+V";
           };
         "org.kde.spectacle.desktop" = {
           _launch = "Print";
