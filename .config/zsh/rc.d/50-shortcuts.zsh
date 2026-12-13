@@ -120,6 +120,12 @@ alias kx='kubectx'
 k9s() { TERM=xterm-256color command k9s "$@" }
 # }}}
 
+# Claude Code (`cl` is a function) {{{
+alias cla='cl agents'
+alias cl5m='CLAUDE_CODE_PROMPT_CACHE_TTL=5m cl'
+alias cl1h='CLAUDE_CODE_PROMPT_CACHE_TTL=1h cl'
+# }}}
+
 # MacOS {{{
 alias dns-clear-cache='dscacheutil -q dns'
 alias dns-list-resolvers='scutil --dns'
