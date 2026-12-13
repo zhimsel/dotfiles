@@ -385,10 +385,28 @@ in
           };
         };
         baloofilerc."Basic Settings"."Indexing-Enabled" = false;
-        krunnerrc.Plugins = {
-          baloosearchEnabled = false;
-          webshortcutsEnabled = false;
-          krunner_appstreamEnabled = false;
+        krunnerrc = {
+          # Docked at the top, reopening on the last search, with history.
+          General = {
+            FreeFloating = false;
+            RetainPriorSearch = true;
+            HistoryEnabled = true;
+          };
+          Plugins = {
+            baloosearchEnabled = false;
+            webshortcutsEnabled = false;
+            krunner_appstreamEnabled = false;
+            CharacterRunnerEnabled = false;
+            DictionaryEnabled = false;
+            "Kill RunnerEnabled" = false;
+            browsertabsEnabled = false;
+            desktopsessionsEnabled = false;
+            katesessionsEnabled = false;
+            locationsEnabled = false;
+            "org.kde.activitiesEnabled" = false;
+            "org.kde.windowedwidgetsEnabled" = false;
+            recentdocumentsEnabled = false;
+          };
         };
         # One view for every folder: details, hidden files shown, newest first.
         dolphinrc.General.GlobalViewProps = true;
