@@ -424,8 +424,37 @@ in
             recentdocumentsEnabled = false;
           };
         };
-        # One view for every folder: details, hidden files shown, newest first.
-        dolphinrc.General.GlobalViewProps = true;
+        dolphinrc = {
+          General = {
+            # One view for every folder: details, hidden files shown, newest first.
+            GlobalViewProps = true;
+            AutoExpandFolders = true;
+            ConfirmClosingMultipleTabs = false;
+            EditableUrl = true;
+            RememberOpenedTabs = false;
+            ShowCopyMoveMenu = true;
+            ShowFullPath = true;
+            ShowFullPathInTitlebar = true;
+          };
+          MainWindow.MenuBar = "Disabled";
+          # The embedded terminal (F4).
+          "Desktop Entry".DefaultProfile = "zsh.profile";
+        };
+        # Right-click menu entries; delete and run-script confirmations stay at
+        # KDE's defaults (Zach).
+        kservicemenurc.Show = {
+          compressfileitemaction = true;
+          extractfileitemaction = true;
+          forgetfileitemaction = true;
+          installFont = true;
+          kactivitymanagerd_fileitem_linking_plugin = false;
+          openTerminalHere = true;
+          plasmavaultfileitemaction = false;
+          runInKonsole = false;
+          setAsWallpaper = true;
+          sharefileitemaction = true;
+          tagsfileitemaction = false;
+        };
         klipperrc.General = {
           MaxClipItems = 1000;
           SaveImages = true;
