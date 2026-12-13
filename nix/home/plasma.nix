@@ -471,6 +471,11 @@ in
         )
         // {
           "application/pdf" = "org.kde.okular.desktop";
+          "application/x-bittorrent" = "deluge.desktop";
+          "x-scheme-handler/magnet" = "deluge.desktop";
+          # Claude Code writes this entry itself (`claude --handle-uri`), but the
+          # association lives in mimeapps.list, which home-manager owns.
+          "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
         };
     };
 
