@@ -46,6 +46,9 @@ setopt auto_pushd
 setopt pushdsilent
 setopt extended_glob
 setopt list_packed
+# List the matches on the first Tab even when it inserts a common prefix
+# (the second Tab opens fzf-tab; 80-compinit.zsh).
+setopt no_list_ambiguous
 setopt path_dirs
 setopt pushd_ignore_dups
 setopt pushd_minus
