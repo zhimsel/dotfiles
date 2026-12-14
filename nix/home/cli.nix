@@ -45,6 +45,9 @@ in
         # Git and code
         gh
         git
+        # Also for its zsh completion of recipe names: repos' dev shells (direnv)
+        # bring their own just, but not its completion.
+        just
         shellcheck
         tig
         uv
