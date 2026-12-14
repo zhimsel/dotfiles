@@ -4,6 +4,11 @@ These are my config files. I use them live, in 'production'. You're welcome to u
 
 If you think you have an improvement, feel free to submit an issue or pull request.
 
+> [!CAUTION]
+> This repo is currently under a heavy refactor, using Nix(OS) and home-manager.
+> Documentation is likely to be outdated (e.g. the install steps below), and there will be lots of churn.
+> Do not use as-is until this branch lands on `main`.
+
 ## Install
 
 This repo is intended to be based directly in your home directory, with a `.git` dir named as something else (as to not cause all subdirectories to think they're a git repo).
