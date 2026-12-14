@@ -201,7 +201,7 @@ in
     })
 
     (lib.mkIf cfg.konsole.enable {
-      # Text files open in nvim in the vim-anywhere profile's window (Zach).
+      # Text files open in nvim in the vim-anywhere profile's window.
       xdg.desktopEntries.nvim-konsole = {
         name = "Neovim (Konsole)";
         exec = "konsole --profile vim-anywhere -e nvim %F";
