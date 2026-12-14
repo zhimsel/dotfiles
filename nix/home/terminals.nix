@@ -106,7 +106,7 @@ let
     };
   font = {
     family = "RobotoMono Nerd Font Mono";
-    size = 12;
+    size = 9;
   };
 in
 {
