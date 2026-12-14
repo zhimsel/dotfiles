@@ -256,7 +256,7 @@ in
         {
           enable = true;
           defaultProfile = "zsh";
-          # konsolerc, as on the old randir (its hidden menubar left out, Zach).
+          # konsolerc, as on the old randir (its hidden menubar left out).
           extraConfig.KonsoleWindow = {
             RememberWindowSize = false;
             ShowWindowTitleOnTitleBar = true;
