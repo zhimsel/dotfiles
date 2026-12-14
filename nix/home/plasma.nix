@@ -441,7 +441,7 @@ in
           "Desktop Entry".DefaultProfile = "zsh.profile";
         };
         # Right-click menu entries; delete and run-script confirmations stay at
-        # KDE's defaults (Zach).
+        # KDE's defaults.
         kservicemenurc.Show = {
           compressfileitemaction = true;
           extractfileitemaction = true;
