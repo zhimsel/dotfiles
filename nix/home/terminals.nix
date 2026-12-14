@@ -2,8 +2,8 @@
 # palette and font so the comparison is about the terminals themselves; Konsole keeps
 # the old randir's profiles until the trial picks a winner.
 # Palette: base16 Solar Flare, as Konsole and iTerm2 used, with base16's own ANSI 7
-# (base05, Konsole's choice; iTerm2's near-white base06 was considered, Zach
-# 2026-12-09). Programs drawing white on a color (tig) are themed per program.
+# (base05, Konsole's choice; iTerm2's near-white base06 was
+# considered). Programs drawing white on a color (tig) are themed per program.
 {
   config,
   lib,
