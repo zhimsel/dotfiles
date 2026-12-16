@@ -18,7 +18,15 @@ in
     programs.neovim = {
       enable = true;
       # Held at 0.11 for lazy-lock.json's plugin pins (flake.nix).
-      package = inputs.nixpkgs-nvim.legacyPackages.${pkgs.stdenv.hostPlatform.system}.neovim-unwrapped;
+      # 0.11 ships `nvim.desktop`, but the current wrapper deletes 0.12's
+      # `org.neovim.nvim.desktop` and fails when it's missing: rename it to match.
+      package =
+        inputs.nixpkgs-nvim.legacyPackages.${pkgs.stdenv.hostPlatform.system}.neovim-unwrapped.overrideAttrs
+          (old: {
+            postInstall = (old.postInstall or "") + ''
+              mv $out/share/applications/nvim.desktop $out/share/applications/org.neovim.nvim.desktop
+            '';
+          });
       # ~/.config/nvim is a live link: load home-manager's generated init from the
       # wrapper instead of writing it there.
       sideloadInitLua = true;
