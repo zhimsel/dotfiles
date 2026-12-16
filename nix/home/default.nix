@@ -4,6 +4,7 @@
   imports = [
     ./live.nix
     ./cli.nix
+    (import ./claude.nix { inherit inputs; })
     ./gpg.nix
     (import ./nvim.nix { inherit inputs; })
     (import ./plasma.nix { inherit inputs; })

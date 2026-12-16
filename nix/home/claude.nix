@@ -1,0 +1,125 @@
+# Claude Code's user config, on home-manager's programs.claude-code.
+# - Live (links into the checkout): what Claude and its user edit often, so an edit
+#   applies without a switch and self-improving skills can rewrite themselves.
+# - Merged into a writable settings.json at activation (mutableSettings): settings
+#   changed in the UI survive; the ones declared here come back at each switch.
+# - From the Nix store: third-party skills and agents, pinned from their upstream
+#   repos (this flake's non-flake inputs), never vendored.
+# Per-host parts (host facts in rules/, private skills, the package) belong to the
+# consuming config.
+{ inputs }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  cfg = config.dotfiles.claude;
+  live = config.lib.dotfiles.live;
+  configDir = "${config.home.homeDirectory}/.claude";
+
+  # Linked one by one: skills/ also holds account-synced skills and home-manager's
+  # personal plugins, so the directory itself can't be a link.
+  ownSkills = [
+    "keepalive"
+    "nuke"
+    "session-prune"
+  ];
+
+  upstreamSkills = {
+    caveman = "${inputs.caveman}/skills/caveman";
+    cavecrew = "${inputs.caveman}/skills/cavecrew";
+    context-canary = "${inputs.julius-skills}/skills/context-canary";
+    deslopify = "${inputs.julius-skills}/skills/deslopify";
+    grill-me = "${inputs.julius-skills}/skills/grill-me";
+    last-20-percent = "${inputs.julius-skills}/skills/last-20-percent";
+    find-skills = "${inputs.vercel-skills}/skills/find-skills";
+    terraform-engineer = "${inputs.jeffallan-skills}/plugin/skills/terraform-engineer";
+    terraform-style-guide = "${inputs.hashicorp-skills}/plugins/terraform/skills/terraform-style-guide";
+  };
+in
+{
+  options.dotfiles.claude.enable = lib.mkEnableOption "Claude Code with this repo's user config";
+
+  config = lib.mkIf cfg.enable {
+    programs.claude-code = {
+      enable = true;
+      # Pinned: home-manager's default moves to ~/.config/claude once
+      # preferXdgDirectories is on and stateVersion reaches 26.11, which would leave
+      # memory, sessions and the login behind in ~/.claude.
+      inherit configDir;
+      mutableSettings = true;
+
+      skills = upstreamSkills;
+      agents = lib.genAttrs [
+        "cavecrew-builder"
+        "cavecrew-investigator"
+        "cavecrew-reviewer"
+      ] (a: "${inputs.caveman}/agents/${a}.md");
+
+      mcpServers.nixos = {
+        type = "stdio";
+        command = lib.getExe pkgs.mcp-nixos;
+      };
+
+      settings = {
+        cleanupPeriodDays = 365;
+        # The default, pinned so a change of default doesn't move it.
+        worktree.baseRef = "fresh";
+        # Claude Code adds its own co-author trailer; repos that want another
+        # attribution set it themselves.
+        attribution = {
+          pr = "";
+          sessionUrl = false;
+        };
+        remoteControlAtStartup = false;
+        autoContinueAtUsageLimit = false;
+        feedbackDrafts = "off";
+        showTurnDuration = true;
+        terminalProgressBarEnabled = true;
+        fileCheckpointingEnabled = true;
+        precomputeCompactionEnabled = true;
+        env.CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES = "1";
+        statusLine = {
+          type = "command";
+          command = "bash ${configDir}/statusline.sh";
+          refreshInterval = 60;
+        };
+        hooks = {
+          SessionStart = [
+            {
+              hooks = [
+                {
+                  type = "command";
+                  command = "echo 'Before first reply, invoke the context-canary, caveman, cavecrew skills with Skill tool; follow them for the session remainder.'";
+                }
+              ];
+            }
+          ];
+          SessionEnd = [
+            {
+              hooks = [
+                {
+                  type = "command";
+                  command = "${configDir}/hooks/nuke-session.sh";
+                  timeout = 10;
+                }
+              ];
+            }
+          ];
+        };
+      };
+    };
+
+    home.file = {
+      ".claude/CLAUDE.md".source = live "claude/CLAUDE.md";
+      ".claude/statusline.sh".source = live "claude/statusline.sh";
+      ".claude/keybindings.json".source = live "claude/keybindings.json";
+      ".claude/hooks/nuke-session.sh".source = live "claude/hooks/nuke-session.sh";
+    }
+    // lib.listToAttrs (
+      map (s: lib.nameValuePair ".claude/skills/${s}" { source = live "claude/skills/${s}"; }) ownSkills
+    );
+  };
+}

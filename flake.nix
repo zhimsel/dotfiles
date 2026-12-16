@@ -9,6 +9,29 @@
     # Declarative KDE Plasma settings (dotfiles.plasma). Consumers should point its
     # nixpkgs and home-manager at their own (`inputs.plasma-manager.follows`).
     plasma-manager.url = "github:nix-community/plasma-manager";
+
+    # Third-party Claude Code skills and agents (dotfiles.claude), linked from their
+    # upstream repos rather than copied in; `nix flake update <input>` bumps one.
+    caveman = {
+      url = "github:JuliusBrussee/caveman";
+      flake = false;
+    };
+    julius-skills = {
+      url = "github:JuliusBrussee/skills";
+      flake = false;
+    };
+    vercel-skills = {
+      url = "github:vercel-labs/skills";
+      flake = false;
+    };
+    jeffallan-skills = {
+      url = "github:Jeffallan/claude-skills";
+      flake = false;
+    };
+    hashicorp-skills = {
+      url = "github:hashicorp/agent-skills";
+      flake = false;
+    };
   };
 
   outputs = inputs: {
