@@ -476,6 +476,9 @@ in
           # Claude Code writes this entry itself (`claude --handle-uri`), but the
           # association lives in mimeapps.list, which home-manager owns.
           "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+          # Todoist registers this handler itself at runtime; undeclared, that
+          # edit to mimeapps.list makes the next switch refuse to clobber it.
+          "x-scheme-handler/com.todoist" = "todoist.desktop";
         };
     };
 
