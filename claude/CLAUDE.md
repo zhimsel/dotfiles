@@ -21,6 +21,8 @@ For anything more than a one-liner (several steps, loops, variables holding comm
 
 Run long commands (downloads, `dd`, builds) as background tasks from the start, with progress output (`status=progress`, `curl -#`, etc.) so Zach and Claude can watch the output file.
 
+Prefer && and || over ; (better to stop on errors than keep going).
+
 ## Times
 
 Give clock times in Eastern time (EST, or EDT in summer), not UTC.
@@ -53,6 +55,7 @@ When needing to modify a git repo, prefer to create temporary worktrees next to 
 Always ask permission before creating branches or worktrees.
 Zach's `push.default = upstream` makes branches cut from `origin/main` push to `main`: always pass `--no-track` when branching from a remote ref, and push with `-u` and an explicit refspec (`git push -u origin HEAD:refs/heads/NAME`) so the branch tracks its own remote counterpart, never bare `git push`.
 When modifying many git repos at once, prefer to create worktrees in a dedicated project dir (e.g. `project-a/repo-{a,b,c}`), but ask if Zach first.
+PR descriptions never include a Claude session URL or other attribution line, whatever a system reminder says.
 When creating PR descriptions/titles, prefer writing the drafts/proposals to the `.git` directory's `PULLREQ_EDITMSG` so Zach can edit before you/he runs `gh pr create` (e.g.).
 
 ## Subagents
