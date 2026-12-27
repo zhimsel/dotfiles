@@ -90,8 +90,12 @@ in
 
       kwin.nightLight = {
         enable = true;
-        mode = "constant";
-        temperature.night = 5500;
+        # No `mode`: unset is Plasma's own day/night schedule, which plasma-manager's
+        # list of modes lacks.
+        temperature = {
+          day = 5800;
+          night = 5000;
+        };
       };
 
       kscreenlocker = {
@@ -155,11 +159,11 @@ in
             "org.kde.plasma.pager"
             {
               iconTasks.launchers = [
-                "applications:todoist.desktop"
                 "applications:org.kde.dolphin.desktop"
                 "applications:firefox.desktop"
-                "applications:spotify.desktop"
+                "applications:todoist.desktop"
                 "applications:md.obsidian.Obsidian.desktop"
+                "applications:spotify.desktop"
               ];
             }
             "org.kde.plasma.panelspacer"
@@ -182,8 +186,27 @@ in
                 textOnlySensors = [ "cpu/all/averageTemperature" ];
               };
             }
-            { systemTray = { }; }
-            { digitalClock = { }; }
+            {
+              systemTray.items = {
+                shown = [
+                  "org.kde.plasma.networkmanagement"
+                  "org.kde.plasma.battery"
+                  "org.kde.plasma.brightness"
+                ];
+                hidden = [
+                  "org.kde.plasma.clipboard"
+                  "Insync"
+                  "1Password_status_icon_1"
+                ];
+              };
+            }
+            {
+              digitalClock = {
+                date.format = "isoDate";
+                time.format = "24h";
+                timeZone.alwaysShow = true;
+              };
+            }
           ];
         }
       ];
