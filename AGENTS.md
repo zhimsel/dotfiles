@@ -30,6 +30,7 @@ Keep this file updated as the repo changes.
 - Parts: `cli` (tools, and stable configs copied into the store: git, tmux, tig, direnv), `gpg` (signing only), `ssh` (base config with 1Password's agent; hosts come from the consuming config, `config.lib.dotfiles.sshForwarding` for trusted ones), `zsh` and `nvim` (live), `plasma`, `terminals`.
 - zsh's plugins come from Nix: `zsh.nix` writes their store paths to `$ZSH_DATA_DIR/nix-plugins.zsh` (never into the live tree), and the rc files load each by name (`plugin fzf-tab`) where its order needs; without that file the shell runs plugin-free.
   The entry files are this repo's, so `env.d/05-home-manager.zsh` sources home-manager's session variables.
+- Other layers add zsh functions and rc files through `dotfiles.zsh.functions` and `dotfiles.zsh.rc`, written under `$ZSH_DATA_DIR` (the live tree can't take them); `.zshrc` sources both rc.d directories in file-name order.
 - nvim is held at 0.11 by the `nixpkgs-nvim` input for the plugin pins; move it with the pins.
 - `dotfiles.plasma` (Linux, KDE Plasma 6) declares desktop settings with plasma-manager (`overrideConfig` off: settings it doesn't declare stay as they are); apps it needs that nixpkgs lacks are packaged in [nix/pkgs/](nix/pkgs/).
 - Format Nix files with `nixfmt` (`nix run nixpkgs#nixfmt-tree`).
