@@ -19,6 +19,9 @@ function! JQFormat()
 endfunction
 command! JQFormat call JQFormat()
 
+" Run sops on the current file, e.g. `:SOPS -d`
+command! -nargs=* SOPS :terminal sops <args> %
+
 function! Nodot()
   unlet $GIT_DIR
   unlet $GIT_WORK_TREE

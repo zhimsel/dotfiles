@@ -41,6 +41,7 @@ Keep this file updated as the repo changes.
   A key map that needs a plugin falls back when it's missing (`util.cmd_or`); plugin settings go in that plugin's spec; `after/plugin/` files return early without their plugin.
 - Plugins come from lazy.nvim with one shared, tracked `lazy-lock.json`; without it, lazy.nvim installs every plugin at its newest commit, which breaks the config.
   A plugin wanted on only some machines uses `cond`, not `enabled = false`, so it stays in the lock everywhere.
+- `:JIRA` and the `<leader>ju`/`juu` maps exist only where `JIRA_BASE_URL` is set (`https://<site>/browse`); a private layer sets it.
 - Live configs find their sibling files from their own real path, never through `~`, so they work through symlinks and straight from a checkout.
 
 ## Testing

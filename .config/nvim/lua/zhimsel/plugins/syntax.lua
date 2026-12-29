@@ -84,4 +84,26 @@ return {
     },
   },
 
+  -- Pkl: highlighting, and its language server
+  -- https://github.com/apple/pkl-neovim
+  {
+    'apple/pkl-neovim',
+    cond = vim.fn.executable('pkl') == 1,
+    ft = 'pkl',
+    dependencies = {
+      'nvim-treesitter/nvim-treesitter',
+      'L3MON4D3/LuaSnip',
+    },
+    build = function()
+      require('pkl-neovim').init()
+    end,
+    config = function()
+      require('luasnip.loaders.from_snipmate').lazy_load()
+      vim.g.pkl_neovim = {
+        start_command = { 'pkl-lsp' },
+        pkl_cli_path = 'pkl',
+      }
+    end,
+  },
+
 }
