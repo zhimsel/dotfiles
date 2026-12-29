@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/osascript -e "set Volume 0"

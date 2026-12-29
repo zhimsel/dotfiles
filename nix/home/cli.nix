@@ -68,6 +68,14 @@ in
         s-tui
         traceroute
         wl-clipboard # bin/yank on Wayland
+      ]
+      # GNU tools in place of macOS's BSD ones, so scripts and habits carry over.
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        coreutils
+        findutils
+        getopt
+        gnugrep
+        gnused
       ];
 
     programs.direnv = {
