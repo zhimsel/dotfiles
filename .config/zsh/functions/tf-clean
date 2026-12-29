@@ -1,0 +1,4 @@
+#!/usr/bin/env zsh
+# Remove Terraform's saved plans and working directories below this directory
+find . -name '.tfplan' -type f -exec rm -fv {} +
+find . -name '.terraform' -type d -prune -exec rm -rfv {} +

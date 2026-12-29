@@ -1,0 +1,3 @@
+#!/usr/bin/env zsh
+# Let Terraform and OpenTofu use Spacelift's registry with the logged-in profile
+export TF_TOKEN_spacelift_io=$(spacectl profile export-token)

@@ -61,6 +61,10 @@ in
       "starship.toml".source = live ".config/starship.toml";
     };
 
+    # By store path, so it's this less even where the system ships an older one
+    # (macOS), which lacks the mouse support $LESS turns on (rc.d/10-general.zsh).
+    home.sessionVariables.PAGER = lib.getExe pkgs.less;
+
     # Outside the live ~/.config/zsh, which is the checkout: store paths don't
     # belong in git. The layers' files are read by .zshrc and
     # rc.d/15-functions.zsh, nix-plugins.zsh by rc.d/30-plugins.zsh.

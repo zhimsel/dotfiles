@@ -1,0 +1,14 @@
+#!/usr/bin/env zsh
+set -eo pipefail
+
+# Discard all runs in a Spacelift stack matching a particular state
+# Takes 2 arguments: `sl-discard-all STACK_ID [STATE]`
+STACK_ID="${1}"
+STATE="${2:-QUEUED}"
+
+if [[ -z $STACK_ID ]]; then echo "ERROR: Please provide a stack ID" >&2; exit 1; fi
+if [[ -z $2 ]]; then echo "Defaulting to discarding ${STATE} stacks" >&2; fi
+
+spacectl stack run list --id "${STACK_ID}" --max-results 999 --output json \
+  | jq --exit-status --arg STATE "${STATE}" '.[] | select(.state==$STATE)|.id' -r \
+  | xargs -P 8 -I '{}' spacectl stack discard --id "${STACK_ID}" --run '{}'

@@ -65,12 +65,31 @@ alias jc='s journalctl'
 
 alias tf='tofu'
 alias tfi='tf init'
-alias tfp='tf plan -out .tfplan'
+alias tfp='tf plan'
 alias tfpnr='tfp -refresh=false'
 alias tfip='tfi && tfp'
-alias tfa='tf apply .tfplan && rm -v .tfplan'
+alias tfa='tf apply'
 alias tfia='tfi && tfa'
 alias tfr='tf refresh'
+
+# }}}
+
+# Spacelift {{{
+
+alias sl='spacectl'
+alias sll='sl profile login && sle'
+alias slp='sl stack local-preview --id'
+# Export the logged-in profile's token, for tools that call Spacelift's API
+# (`slb` does the same for Terraform's registry access).
+alias sle='export SPACELIFT_API_TOKEN=$(sl profile export-token) && export SPACELIFTTOKEN=$SPACELIFT_API_TOKEN'
+
+# }}}
+
+# AWS {{{
+
+alias al='aws sso login'
+alias alo='aws sso logout'
+alias sshm='aws ssm start-session --target'
 
 # }}}
 
