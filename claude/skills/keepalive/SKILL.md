@@ -1,6 +1,6 @@
 ---
 name: keepalive
-description: Keep the prompt cache warm with `ping`, stopping itself after a max number of hours (default 8). `/keepalive` detects the cache TTL (5m or 1h) and pings just inside it; `/keepalive T` forces a T-minute TTL; add `for H` to change the hour limit; `/keepalive in X` one ping X minutes from now; `/keepalive stop` cancels all.
+description: Keeps the prompt cache warm by scheduling `ping` prompts with the session cron tools, at an interval detected from the session's cache TTL (5 minutes or 1 hour), and stops itself after a maximum number of hours (default 8). Use only when the user explicitly invokes it.
 disable-model-invocation: true
 ---
 
