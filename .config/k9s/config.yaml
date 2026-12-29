@@ -4,7 +4,7 @@ k9s:
   refreshRate: 2
   apiServerTimeout: 2m0s
   maxConnRetry: 5
-  readOnly: false
+  readOnly: true
   noExitOnCtrlC: false
   portForwardAddress: localhost
   ui:
@@ -47,4 +47,4 @@ k9s:
     memory:
       critical: 90
       warn: 70
-  defaultView: "pulses"
+  defaultView: "nodes"

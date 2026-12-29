@@ -137,6 +137,8 @@ alias kx='kubectx'
 # tmux sets TERM to 'tmux-256color', which breaks k9s.
 # e.g.: https://github.com/derailed/k9s/issues/3773
 k9s() { TERM=xterm-256color command k9s "$@" }
+# k9s is read-only by default (its config.yaml); allow writes for one session.
+alias k9sw='k9s --write'
 # }}}
 
 # Claude Code (`cl` is a function) {{{

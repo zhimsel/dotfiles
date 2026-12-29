@@ -3,11 +3,19 @@ views:
     sortColumn: GROUP:asc
     columns:
       - AGE
+      - iTYPE:.metadata.labels.node\.kubernetes\.io/instance-type|R
+      - 'cTYPE:.metadata.labels | (.["karpenter.sh/capacity-type"] // .["eks.amazonaws.com/capacityType"] // "") | ascii_upcase|L'
+      - 'GROUP:.metadata.labels | (.["karpenter.sh/nodepool"] // (.["eks.amazonaws.com/nodegroup"] // "" | sub("-[0-9a-f]+$"; ""))) | .[:30]'
       - NAME
+      - AZ:.metadata.labels.topology\.kubernetes\.io/zone
       - STATUS
       - TAINTS
-      - VERSION
-      - ROLE
+      - VERSION|H
+      - ROLE|H
+      - GPU/A|H
+      - GPU/C|H
+      - SH-GPU/A|H
+      - SH-GPU/C|H
 
   v1/pods:
     sortColumn: AGE:asc
