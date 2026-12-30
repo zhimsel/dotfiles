@@ -51,6 +51,9 @@ in
         shellcheck
         tig
         uv
+        # For repos with no version pin; mise's shim falls through to it there,
+        # and runs a repo's pinned version where it has one.
+        opentofu
         # For Claude Code's skills and hook scripts; websockets for one
         # that talks to Home Assistant
         (python3.withPackages (ps: [ ps.websockets ]))
