@@ -12,10 +12,23 @@ let
   cfg = config.dotfiles.zsh;
   live = config.lib.dotfiles.live;
 
+  # nixpkgs builds fzf-tab's module as fzftab.so everywhere, but zsh on macOS
+  # loads modules only as .bundle; without one, every interactive shell offers
+  # to rebuild the module. A symlink in a copy won't do: fzf-tab finds its home
+  # by resolving its own path.
+  fzf-tab = pkgs.zsh-fzf-tab.overrideAttrs (
+    old:
+    lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      postInstall = (old.postInstall or "") + ''
+        ln -s fzftab.so $out/share/fzf-tab/modules/Src/aloxaf/fzftab.bundle
+      '';
+    }
+  );
+
   # Loaded by name from the rc files (`plugin <name>`), each where its load order
   # needs it (rc.d/30-plugins.zsh).
   plugins = {
-    fzf-tab = "${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh";
+    fzf-tab = "${fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh";
     fast-syntax-highlighting = "${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh";
   };
 in
