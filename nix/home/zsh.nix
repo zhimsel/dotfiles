@@ -72,6 +72,15 @@ in
     xdg.configFile = {
       zsh.source = live ".config/zsh";
       "starship.toml".source = live ".config/starship.toml";
+      # Settings only, no global tool pins: each repo's own pins decide.
+      # Terraform and OpenTofu repos often pin with their own files, which
+      # asdf read and mise ignores by default.
+      "mise/config.toml".source = (pkgs.formats.toml { }).generate "mise-config" {
+        settings.idiomatic_version_file_enable_tools = [
+          "terraform"
+          "opentofu"
+        ];
+      };
     };
 
     # By store path, so it's this less even where the system ships an older one
