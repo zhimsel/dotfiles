@@ -8,6 +8,7 @@
     ./gpg.nix
     (import ./nvim.nix { inherit inputs; })
     (import ./plasma.nix { inherit inputs; })
+    ./secrets.nix
     ./ssh.nix
     ./terminals.nix
     ./zsh.nix
