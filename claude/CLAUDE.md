@@ -75,7 +75,9 @@ Give clock times, in replies too, in Eastern time (EST, or EDT in summer), not U
 
 ## Subagents and skills
 
-Use a subagent when a search would pull a lot of text into the context and only the conclusion is needed; do small lookups directly.
+Use a subagent when a search would pull a lot of text into the context and only the conclusion is needed.
+Zach asks for subagents in these cases, without asking again: `cavecrew-investigator` when a lookup spans many files and only locations matter; `cavecrew-reviewer` on a finished code diff before committing.
+Do small lookups directly.
 When a task was clearly repeatable or easy to template, suggest a skill for it: at most one suggestion, at the end of the task.
 
 ## Pings

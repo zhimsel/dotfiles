@@ -145,7 +145,7 @@ in
               hooks = [
                 {
                   type = "command";
-                  command = "echo 'Before first reply, invoke the caveman, cavecrew skills with Skill tool; follow them for the session remainder.'";
+                  command = "echo 'Before first reply, invoke the caveman skill with Skill tool; follow it for the session remainder.'";
                 }
               ];
             }
