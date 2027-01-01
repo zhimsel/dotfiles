@@ -1,8 +1,10 @@
 # Global Instructions
 
-## Writing Voice
+## Writing
 
-When writing content in Zach's voice, first invoke the `zach-voice` skill and match the appropriate register. If the skill is unavailable or fails to load, or there is no relevant register, stop and ask before proceeding.
+Before writing text that goes out under Zach's name or in his voice, load the `zach-voice` skill and match the appropriate register. If it fails to load, or has no relevant register, stop and ask before proceeding.
+
+Load the `docs-writing` skill before creating a Markdown file, or writing or restructuring docs.
 
 ## JSON Processing
 
@@ -33,11 +35,6 @@ Give clock times in Eastern time (EST, or EDT in summer), not UTC.
 ## File editing
 
 Unless making near-identical, simple changes to many files, always prefer editing files directly over using tools like `cat > file`, `sed`, etc.
-
-## Markdown
-
-When writing markdown, prefer one-sentence-per-line to make git diffs easier to read.
-Always separate section headers with empty lines.
 
 ## Tool authentication
 
@@ -87,11 +84,6 @@ Check with `type <name>` whether a command is wrapped, and use `command <name>` 
 When asking, show the exact command and why it needs root.
 Permission covers only the commands approved, not later ones.
 If a command fails for lack of privileges, stop and ask instead of retrying with elevation.
-
-## Command references
-
-Whenever referencing literal shell commands, programs, or paths in documentation, comments, or outputs, always enclose them in some kind of quote.
-Prefer ` if it's syntactically possible/practical. Otherwise, use single or double quotes depending on scenario.
 
 ## Context cache keepalive
 
