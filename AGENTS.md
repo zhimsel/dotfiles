@@ -24,6 +24,7 @@ Keep this file updated as the repo changes.
 
 - `flake.nix` exports `homeModules.default` ([nix/home/](nix/home/)): generic modules that install what this config needs and link it into `~`.
   Private, per-host settings (which parts are on, where the checkout is) live in the consuming home-manager config, not here.
+- The owner's private config builds from this checkout, not from a pinned commit: uncommitted changes to tracked files take effect at the next switch, and a new file needs `git add` first.
 - Options live under `dotfiles.*`: `dotfiles.checkout` (absolute path of the checkout), `dotfiles.<part>.enable`.
 - Config that changes often is live: `config.lib.dotfiles.live "<path>"` links `~/<path>` to the checkout (out of the Nix store), so edits apply without a rebuild.
   Stable config may be managed by home-manager instead.

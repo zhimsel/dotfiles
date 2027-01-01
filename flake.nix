@@ -6,8 +6,8 @@
     # on 0.12. Drop it when the config moves to 0.12.
     nixpkgs-nvim.url = "github:NixOS/nixpkgs/832efc09b4caf6b4569fbf9dc01bec3082a00611";
 
-    # Declarative KDE Plasma settings (dotfiles.plasma). Consumers should point its
-    # nixpkgs and home-manager at their own (`inputs.plasma-manager.follows`).
+    # Declarative KDE Plasma settings (dotfiles.plasma). Only its module is used, which
+    # takes pkgs from the config it's in, so its own nixpkgs and home-manager never load.
     plasma-manager.url = "github:nix-community/plasma-manager";
 
     # Third-party Claude Code skills and agents (dotfiles.claude), linked from their
