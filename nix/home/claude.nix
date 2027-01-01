@@ -42,6 +42,17 @@ let
     terraform-engineer = "${inputs.jeffallan-skills}/plugin/skills/terraform-engineer";
     terraform-style-guide = "${inputs.hashicorp-skills}/plugins/terraform/skills/terraform-style-guide";
   };
+
+  # An upstream agent with lines of its frontmatter changed. Fails the build when an
+  # update no longer has the old line, instead of silently dropping the change.
+  cavecrewAgent =
+    name: old: new:
+    let
+      text = builtins.readFile "${inputs.caveman}/agents/${name}.md";
+    in
+    assert lib.assertMsg (lib.hasInfix old text)
+      "${name}: upstream no longer has ${builtins.toJSON old}";
+    lib.replaceStrings [ old ] [ new ] text;
 in
 {
   options.dotfiles.claude.enable = lib.mkEnableOption "Claude Code with this repo's user config";
@@ -56,11 +67,15 @@ in
       mutableSettings = true;
 
       skills = upstreamSkills;
-      agents = lib.genAttrs [
-        "cavecrew-builder"
-        "cavecrew-investigator"
-        "cavecrew-reviewer"
-      ] (a: "${inputs.caveman}/agents/${a}.md");
+      agents = {
+        cavecrew-investigator = "${inputs.caveman}/agents/cavecrew-investigator.md";
+        # Its prompt says it has no Bash, but without a tools line it gets every tool.
+        cavecrew-builder =
+          cavecrewAgent "cavecrew-builder" "name: cavecrew-builder\n"
+            "name: cavecrew-builder\ntools: Read, Edit, Grep, Glob\n";
+        # Reviews need more judgment than upstream's Haiku.
+        cavecrew-reviewer = cavecrewAgent "cavecrew-reviewer" "\nmodel: haiku\n" "\nmodel: sonnet\n";
+      };
 
       mcpServers.nixos = {
         type = "stdio";
