@@ -65,6 +65,10 @@ in
         command = lib.getExe pkgs.mcp-nixos;
       };
 
+      # From its checkout, so the plugin can improve itself. A new machine also needs
+      # `claude plugin install pm@agentic-project-manager` once: that state isn't here.
+      marketplaces.agentic-project-manager = "${config.home.homeDirectory}/dev/agentic-project-manager";
+
       settings = {
         cleanupPeriodDays = 365;
         # The default, pinned so a change of default doesn't move it.
@@ -78,6 +82,14 @@ in
         remoteControlAtStartup = false;
         autoContinueAtUsageLimit = false;
         feedbackDrafts = "off";
+        crossSessionInbound = "accept";
+        outputStyle = "Concise";
+        permissions.defaultMode = "auto";
+        # Not under `env`: that beats the shell's environment, which the cl5m and
+        # cl1h aliases use to override these.
+        promptCacheTtl = "1h";
+        subagentPromptCacheTtl = "5m";
+        enabledPlugins."pm@agentic-project-manager" = true;
         showTurnDuration = true;
         terminalProgressBarEnabled = true;
         fileCheckpointingEnabled = true;
