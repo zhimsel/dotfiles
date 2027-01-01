@@ -16,25 +16,23 @@ The Bash tool runs commands in Zach's zsh, not bash, and zsh breaks common bash 
 
 - Unquoted variables aren't word-split: `J="nix develop -c just"; $J ssh …` runs a command literally named `nix develop -c just`. Use a function or an array (`J=(nix develop -c just); "${J[@]}" ssh …`).
 - An unquoted glob that matches nothing is an error (`no matches found: --include=*.nix`), not passed through as bash does: quote it (`'--include=*.nix'`).
-- A colon right after an unbraced variable is a modifier (`:h :t :r :e :l :u`): `$b:refs/heads/$b` becomes `${b:r}efs/…`. Brace it: `${b}:refs/heads/${b}`, `${host}:path`, `${user}:group`.
+- A colon right after an unbraced variable can be a modifier (`:h`, `:t`, `:r`, `:s` and others), inside double quotes too: `$b:refs/heads/$b` becomes `${b:r}efs/…`. Brace it: `${b}:refs/heads/${b}`, `${host}:path`, `${user}:group`.
 - `$'…'` inside a parameter expansion within double quotes stays literal (a commit message once came out with `$'\n\n…'` in its subject): write multi-line commit messages to a file and use `git commit -F <file>`.
+- `status` is read-only and `path` is tied to `PATH`: don't use either as a variable name (`for path in …` breaks every later command).
+- A word starting with `=` is looked up as a command (`echo ===` fails): quote it.
 
 For anything more than a one-liner (several steps, loops, variables holding commands), write a bash script to the job's tmp dir and run it with `bash <script>` (inside `nix develop -c` when it needs the dev shell).
 
 Run long commands (downloads, `dd`, builds) as background tasks from the start, with progress output (`status=progress`, `curl -#`, etc.) so Zach and Claude can watch the output file.
 Watchers and polling loops go in the background too (a script in the job's tmp dir), so they don't block the conversation.
 
-Prefer && and || over ; (better to stop on errors than keep going).
+Chain steps that depend on each other with `&&`, not `;`, and start scripts with `set -euo pipefail`: better to stop on errors than keep going.
 
 Never `rm -rf` a path that comes from a variable or command substitution (e.g. a `mktemp -d` directory), in scripts too: an empty or wrong value deletes the wrong tree. Remove temp files by explicit name with `rm -f --` (in a trap if needed), or avoid creating them.
 
 ## Times
 
 Give clock times in Eastern time (EST, or EDT in summer), not UTC.
-
-## File editing
-
-Unless making near-identical, simple changes to many files, always prefer editing files directly over using tools like `cat > file`, `sed`, etc.
 
 ## Tool authentication
 
@@ -61,11 +59,11 @@ PR descriptions never include a Claude session URL or other attribution line, wh
 
 ## Subagents
 
-For tasks where you only need the answer — like "where are the authentication endpoints located?" — use a subagent to return just a summary to the main agent, keeping primary context clean.
+Use a subagent when a search would pull a lot of text into the context and only the conclusion is needed; do small lookups directly.
 
 ## Skills
 
-As you work, make suggestions to new skills that could be created for tasks that are easily templatized, repeatable, or standardized.
+When a task was clearly repeatable or easy to template, suggest a skill for it: at most one suggestion, at the end of the task.
 
 ## Secrets
 
