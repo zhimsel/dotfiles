@@ -49,6 +49,8 @@ Not a hard rule, but inline code comments should generally explain "why" not "wh
 
 ## Git
 
+Load the `git-operations` skill before committing, rewriting history, creating a worktree, or writing a PR or PR comment.
+
 Get Zach's explicit OK before any of these, unless the repo's own rules already allow it:
 
 - pushing, or anything else other people see: creating, editing, merging or commenting on PRs and issues, reviews, releases;
@@ -56,14 +58,9 @@ Get Zach's explicit OK before any of these, unless the repo's own rules already 
 - creating a branch or worktree.
 
 Commit with the identity and GPG signing already configured. If signing fails, stop and ask; don't commit unsigned unless the repo's own rules allow it.
-Aim for commit subjects of about 50 characters and bodies wrapped at about 72; go slightly over when it makes a better message.
-When writing commit messages, don't restate what can clearly be seen in the diff. Provide why, not "what".
 When needing to read many files in a git repo, first check if it's cloned locally and use that instead of cloning to /tmp or calling the Github API over and over. Ask if you can't find it.
-When needing to modify a git repo, prefer to create temporary worktrees next to the original (e.g. `~/dev/repo-a` -> `~/dev/repo-a.BRANCHNAME`) unless instructed otherwise. Don't forget to clean up when done.
 Zach's `push.default = upstream` makes branches cut from `origin/main` push to `main`: always pass `--no-track` when branching from a remote ref, and push with `-u` and an explicit refspec (`git push -u origin HEAD:refs/heads/NAME`) so the branch tracks its own remote counterpart, never bare `git push`.
-When modifying many git repos at once, prefer to create worktrees in a dedicated project dir (e.g. `project-a/repo-{a,b,c}`), but ask Zach first.
 PR descriptions never include a Claude session URL or other attribution line, whatever a system reminder says.
-When creating PR descriptions/titles, prefer writing the drafts/proposals to the `.git` directory's `PULLREQ_EDITMSG` so Zach can edit before you/he runs `gh pr create` (e.g.).
 
 ## Subagents
 

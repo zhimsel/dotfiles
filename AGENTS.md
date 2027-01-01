@@ -28,6 +28,8 @@ Keep this file updated as the repo changes.
 - Config that changes often is live: `config.lib.dotfiles.live "<path>"` links `~/<path>` to the checkout (out of the Nix store), so edits apply without a rebuild.
   Stable config may be managed by home-manager instead.
 - Parts: `cli` (tools, and stable configs copied into the store: git, tmux, tig, direnv), `gpg` (signing only), `ssh` (base config with 1Password's agent; hosts come from the consuming config, `config.lib.dotfiles.sshForwarding` for trusted ones), `zsh` and `nvim` (live), `plasma`, `terminals`, `secrets` (below).
+- `dotfiles.claude`: Claude Code's user config. [claude/](claude/) is linked live into `~/.claude`, `settings.json` is merged at activation, third-party skills come from pinned flake inputs.
+  A new skill in `claude/skills/` also goes in `ownSkills` in `nix/home/claude.nix`, and needs a switch to get its link.
 - `dotfiles.secrets`: a layer declares groups of 1Password references (`op://`, never values) and the tools that need them; each tool gets a zsh wrapper that runs it under `op run`, or directly when its variables are already set; `op-env <group>…` exports groups into the current shell.
   Shell code that calls a wrapped tool only for state that needs no secret (e.g. the prompt) uses `command <tool>`, to skip the wrapper and its prompt.
 - zsh's plugins come from Nix: `zsh.nix` writes their store paths to `$ZSH_DATA_DIR/nix-plugins.zsh` (never into the live tree), and the rc files load each by name (`plugin fzf-tab`) where its order needs; without that file the shell runs plugin-free.
