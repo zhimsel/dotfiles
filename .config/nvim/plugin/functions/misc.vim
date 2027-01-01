@@ -22,24 +22,6 @@ command! JQFormat call JQFormat()
 " Run sops on the current file, e.g. `:SOPS -d`
 command! -nargs=* SOPS :terminal sops <args> %
 
-function! Nodot()
-  unlet $GIT_DIR
-  unlet $GIT_WORK_TREE
-endfunction
-command! Nodot call Nodot()
-
-function! Dot()
-  let $GIT_DIR = $HOME . "/.git_dotfiles"
-  let $GIT_WORK_TREE = $HOME
-endfunction
-command! Dot call Dot()
-
-function! Ldot()
-  let $GIT_DIR = $HOME . "/.git_dotfiles_local"
-  let $GIT_WORK_TREE = $HOME
-endfunction
-command! Ldot call Ldot()
-
 function! Tig()
   split term://tig
 endfunction

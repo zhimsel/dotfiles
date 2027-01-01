@@ -26,11 +26,10 @@ git submodule update --init --recursive
 
 Then, start a new shell (which will install zinit and plugins) and run `vim` to install lazy.nvim and its plugins.
 
-You can then use the included `dot` alias (in `$HOME/.zshrc`) to perform git commands against the dotfiles repo.
+To work on the dotfiles repo later, export the same `GIT_DIR` and `GIT_WORK_TREE`.
 To track new dotfiles, you need to use `git add -f`, since everything is ignored by default.
-Use the `nodot` alias to stop working on the dotfiles repo.
 
-To update all the required zsh and vim plugins, use the included `dotu` command (in `.zshrc`).
+To update the vim plugins, run `:Lazy sync`.
 
 ### OS-specific setup
 
