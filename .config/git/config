@@ -24,6 +24,11 @@
 [init]
   defaultBranch = main
 
+# With push.default = upstream, a branch cut from origin/main would track it, and a bare
+# `git push` would go to main. This sets an upstream only when the names match.
+[branch]
+  autoSetupMerge = simple
+
 [merge]
   tool = vimdiff
   conflictstyle = diff3
