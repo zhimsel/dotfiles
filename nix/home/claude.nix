@@ -134,14 +134,24 @@ in
                 }
               ];
             }
-            # Not after a compaction: a fresh canary would hide the context loss it's
-            # there to show. Nor on resume, where the old one is still in context.
+            # Not on resume, where the old canary is still in context.
             {
               matcher = "startup|clear";
               hooks = [
                 {
                   type = "command";
                   command = "echo 'Before first reply, invoke the context-canary skill with Skill tool; follow it for the session remainder. Exception: when a prompt asks for an exact reply (ping, keepalive), send only that, without the canary line, and do not count it as a turn.'";
+                }
+              ];
+            }
+            # A compaction usually drops the canary. The generation count shows that the
+            # context was cut, where a plain restart would look like a new session.
+            {
+              matcher = "compact";
+              hooks = [
+                {
+                  type = "command";
+                  command = "echo 'The context was just compacted. Before the next reply, invoke the context-canary skill with Skill tool and reinstall the canary as its next generation: restart the counter at t1 and put the generation after it, as in `t1 (gen 2)`; if the summary mentions an earlier generation, use the one after it. Keep the generation on every canary line. Exception: when a prompt asks for an exact reply (ping, keepalive), send only that, without the canary line, and do not count it as a turn.'";
                 }
               ];
             }
