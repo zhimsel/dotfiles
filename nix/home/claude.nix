@@ -110,6 +110,18 @@ in
               ];
             }
           ];
+          PreToolUse = [
+            {
+              matcher = "Bash";
+              hooks = [
+                {
+                  type = "command";
+                  command = "${configDir}/hooks/block-variable-rm.sh";
+                  timeout = 10;
+                }
+              ];
+            }
+          ];
           SessionEnd = [
             {
               hooks = [
@@ -129,6 +141,7 @@ in
       ".claude/CLAUDE.md".source = live "claude/CLAUDE.md";
       ".claude/statusline.sh".source = live "claude/statusline.sh";
       ".claude/keybindings.json".source = live "claude/keybindings.json";
+      ".claude/hooks/block-variable-rm.sh".source = live "claude/hooks/block-variable-rm.sh";
       ".claude/hooks/nuke-session.sh".source = live "claude/hooks/nuke-session.sh";
     }
     // lib.listToAttrs (
