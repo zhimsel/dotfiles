@@ -73,13 +73,19 @@ in
       zsh.source = live ".config/zsh";
       "starship.toml".source = live ".config/starship.toml";
       # Settings only, no global tool pins: each repo's own pins decide.
-      # Terraform and OpenTofu repos often pin with their own files, which
-      # asdf read and mise ignores by default.
       "mise/config.toml".source = (pkgs.formats.toml { }).generate "mise-config" {
-        settings.idiomatic_version_file_enable_tools = [
-          "terraform"
-          "opentofu"
-        ];
+        settings = {
+          # On NixOS mise compiles tools from source by default, which fails
+          # without a compiler; nix-ld runs the prebuilt ones. Drop this from
+          # mise 2027.8.0 on, where that default is gone.
+          all_compile = false;
+          # Terraform and OpenTofu repos often pin with their own files, which
+          # asdf read and mise ignores by default.
+          idiomatic_version_file_enable_tools = [
+            "terraform"
+            "opentofu"
+          ];
+        };
       };
     };
 
