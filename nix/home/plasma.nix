@@ -496,14 +496,13 @@ in
           "application/pdf" = "org.kde.okular.desktop";
           "application/x-bittorrent" = "deluge.desktop";
           "x-scheme-handler/magnet" = "deluge.desktop";
-          # Claude Code writes this entry itself (`claude --handle-uri`), but the
-          # association lives in mimeapps.list, which home-manager owns.
-          "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
-          # Todoist registers this handler itself at runtime; undeclared, that
-          # edit to mimeapps.list makes the next switch refuse to clobber it.
-          "x-scheme-handler/com.todoist" = "todoist.desktop";
         };
     };
+    # home-manager also writes these to ~/.local/share/applications/mimeapps.list,
+    # which has lower priority. Leave the one in ~/.config to apps and Plasma: they
+    # write to it (e.g. to register URL handlers), and each write would make the next
+    # switch refuse to overwrite it.
+    xdg.configFile."mimeapps.list".enable = false;
 
     # New and close browser tab by three-finger swipe up/down (Plasma 6.8 can't map
     # gestures to keys).
