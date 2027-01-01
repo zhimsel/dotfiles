@@ -26,16 +26,14 @@ The `/resume` list is built from these, so removing a session removes it from th
 4. **Prune.**
    Only after Zach confirms.
    Build the id list from A and B rows without `KEEP`.
-   Find each file by exact name (`find ... -name "<uuid>.jsonl" -o -name "<uuid>"`), and write the path list to a file.
-   Archive first: `tar czf ~/.claude/archive/pruned-sessions-<date>.tgz -T paths.txt` (run from `~/.claude/projects`).
-   Check the tar entry count equals the path count, then `xargs rm -- < paths.txt`.
-   Never `rm -rf` a variable path and never glob.
-   Never include the current session.
+   Write the full UUIDs to a file, one per line, then run `bash ~/.claude/skills/session-prune/prune.sh <file>`.
+   It moves each session, with its sibling dir, to `~/.claude/pruned/<timestamp>/<project-dir>/`, and stops before moving anything if an id is malformed, unknown, or the current session.
 
 ## Notes
 
 - zsh errors on unmatched globs, so use `find` rather than `ls */x`.
 - `claude -r` needs the full UUID and must run from the session's project dir.
-- Undo by extracting the archive from `~/.claude/projects`: `tar xzf <archive> -C ~/.claude/projects`.
+- Undo by moving a session's files back to `~/.claude/projects/<project-dir>/`.
+- Pruned sessions still take up space; delete old `~/.claude/pruned/<timestamp>` dirs only when Zach asks.
 - `--no-session-persistence` (only with `-p`) avoids creating throwaway sessions in the first place.
 - `cleanupPeriodDays` also ages sessions out, but the docs do not say whether the age counts from start or last activity.
