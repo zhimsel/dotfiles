@@ -91,12 +91,34 @@ in
         # cl1h aliases use to override these.
         promptCacheTtl = "1h";
         subagentPromptCacheTtl = "5m";
-        enabledPlugins."pm@agentic-project-manager" = true;
+        enabledPlugins = {
+          "pm@agentic-project-manager" = true;
+          "cc-plugin-you-should-know@builtin" = true;
+        };
+        # Load AGENTS.md as well as CLAUDE.md.
+        pluginConfigs."cc-plugin-agents-md@builtin".options.instructionFiles = "claude-md-and-agents-md";
+        switchModelsOnFlag = false;
+        workflowKeywordTriggerEnabled = false;
+        autoCompactEnabled = false;
+        idleCompaction = false;
+        askUserQuestionTimeout = "never";
+        dialogExpiry = "never";
+        inputNeededNotifEnabled = true;
+        agentPushNotifEnabled = true;
+        promptSuggestionEnabled = false;
+        awaySummaryEnabled = false;
+        spinnerTipsEnabled = false;
+        editorMode = "vim";
+        timeFormat = "24-hour";
+        theme = "auto";
         showTurnDuration = true;
         terminalProgressBarEnabled = true;
         fileCheckpointingEnabled = true;
         precomputeCompactionEnabled = true;
-        env.CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES = "1";
+        env = {
+          CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES = "1";
+          ENABLE_TOOL_SEARCH = "true";
+        };
         statusLine = {
           type = "command";
           command = "bash ${configDir}/statusline.sh";
