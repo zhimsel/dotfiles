@@ -22,6 +22,7 @@ let
   # Linked one by one: skills/ also holds account-synced skills and home-manager's
   # personal plugins, so the directory itself can't be a link.
   ownSkills = [
+    "brb"
     "docs-writing"
     "git-operations"
     "keepalive"
