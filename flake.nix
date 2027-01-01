@@ -32,6 +32,10 @@
       url = "github:hashicorp/agent-skills";
       flake = false;
     };
+    xixu-skills = {
+      url = "github:xixu-me/skills";
+      flake = false;
+    };
   };
 
   outputs = inputs: {

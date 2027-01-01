@@ -144,7 +144,8 @@
         "julius-skills": "julius-skills",
         "nixpkgs-nvim": "nixpkgs-nvim",
         "plasma-manager": "plasma-manager",
-        "vercel-skills": "vercel-skills"
+        "vercel-skills": "vercel-skills",
+        "xixu-skills": "xixu-skills"
       }
     },
     "vercel-skills": {
@@ -159,6 +160,22 @@
       },
       "original": {
         "owner": "vercel-labs",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "xixu-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775592629,
+        "narHash": "sha256-J/4hIrwJ+ZDbB/iOwq8suAA8XdXm3wU5fpnNlw7j81M=",
+        "owner": "xixu-me",
+        "repo": "skills",
+        "rev": "da6e657a3e209b5cb3a38631c8a8fdce6509e02b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xixu-me",
         "repo": "skills",
         "type": "github"
       }

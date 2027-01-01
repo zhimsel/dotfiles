@@ -32,11 +32,13 @@ let
   upstreamSkills = {
     caveman = "${inputs.caveman}/skills/caveman";
     cavecrew = "${inputs.caveman}/skills/cavecrew";
+    ultracave = "${inputs.caveman}/skills/ultracave";
     context-canary = "${inputs.julius-skills}/skills/context-canary";
     deslopify = "${inputs.julius-skills}/skills/deslopify";
     grill-me = "${inputs.julius-skills}/skills/grill-me";
     last-20-percent = "${inputs.julius-skills}/skills/last-20-percent";
     find-skills = "${inputs.vercel-skills}/skills/find-skills";
+    github-actions-docs = "${inputs.xixu-skills}/skills/github-actions-docs";
     terraform-engineer = "${inputs.jeffallan-skills}/plugin/skills/terraform-engineer";
     terraform-style-guide = "${inputs.hashicorp-skills}/plugins/terraform/skills/terraform-style-guide";
   };
