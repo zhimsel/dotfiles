@@ -51,9 +51,21 @@ in
         shellcheck
         tig
         uv
-        # For repos with no version pin; mise's shim falls through to it there,
-        # and runs a repo's pinned version where it has one.
+        # For repos with no version pin: mise puts a repo's pinned version first
+        # on PATH, and a dev shell its own.
+        awscli2
+        go
+        hcl2json
+        open-policy-agent
         opentofu
+        regal
+        spacectl
+        tflint
+        # Linters and hooks
+        actionlint
+        markdownlint-cli2
+        pre-commit
+        yamllint
         # For Claude Code's skills and hook scripts; websockets for one
         # that talks to Home Assistant
         (python3.withPackages (ps: [ ps.websockets ]))
@@ -62,6 +74,9 @@ in
         mcp-nixos
         # Kubernetes
         k9s
+        kubectl
+        kubectx
+        kubernetes-helm
       ]
       ++ lib.optionals stdenv.hostPlatform.isLinux [
         iftop
