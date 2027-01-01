@@ -94,7 +94,18 @@ in
               hooks = [
                 {
                   type = "command";
-                  command = "echo 'Before first reply, invoke the context-canary, caveman, cavecrew skills with Skill tool; follow them for the session remainder.'";
+                  command = "echo 'Before first reply, invoke the caveman, cavecrew skills with Skill tool; follow them for the session remainder.'";
+                }
+              ];
+            }
+            # Not after a compaction: a fresh canary would hide the context loss it's
+            # there to show. Nor on resume, where the old one is still in context.
+            {
+              matcher = "startup|clear";
+              hooks = [
+                {
+                  type = "command";
+                  command = "echo 'Before first reply, invoke the context-canary skill with Skill tool; follow it for the session remainder. Exception: when a prompt asks for an exact reply (ping, keepalive), send only that, without the canary line, and do not count it as a turn.'";
                 }
               ];
             }
