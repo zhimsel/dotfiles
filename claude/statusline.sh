@@ -2,17 +2,17 @@
 # Claude Code statusLine: standalone reimplementation of the "statusbar" plugin
 # (standard layout, 2 lines, " │ " separator, 8-wide context bar) plus the
 # working directory and subscription usage limits. Reads the status JSON on
-# stdin; requires jq.
+# stdin; requires jq (and curl for usage credits).
 #
 # Line 1: model (context window) effort | context bar + tokens | cache
-#         | 5-hour limit | 7-day limit
+#         | 5-hour limit | 7-day limit, or usage credits in their place
 # Line 2: Remote Control icon (only while turned on) dir
 # Widgets with no data are skipped.
 
 input=$(cat)
 
 IFS=$'\x1f' read -r dir model effort bar pctr heat ctxsize tokens cache cdown ttl sess cold live \
-  pct5 heat5 reset5 pct7 heat7 reset7 sid < <(
+  pct5 heat5 reset5 pct7 heat7 reset7 sid on_credits < <(
   printf '%s' "$input" | jq -r '
     def rnd: (. + 0.5 | floor);
     def dec1: (. * 10 | rnd) as $t | "\(($t / 10) | floor).\($t % 10)";
@@ -66,7 +66,13 @@ IFS=$'\x1f' read -r dir model effort bar pctr heat ctxsize tokens cache cdown tt
         (if $pc.caching_observed == true and ($cold | not) then "1" else "" end),
         ($d.rate_limits.five_hour | limit("%H:%M")),
         ($d.rate_limits.seven_day | limit("%a %H:%M")),
-        ($d.session_id // "")
+        ($d.session_id // ""),
+        # No field says what a session bills to, so infer it:
+        # Fable always runs on usage credits, others once a plan limit is spent.
+        (if (($d.model.id // "") | startswith("claude-fable"))
+            or ([$d.rate_limits.five_hour, $d.rate_limits.seven_day]
+                | any(.used_percentage != null and .used_percentage >= 100 and (.resets_at == null or .resets_at > now)))
+         then "1" else "" end)
       ]
     | join("\u001f")
   ' 2>/dev/null
@@ -84,6 +90,51 @@ if [ -n "$sid" ]; then
   remote=$(jq -rs --arg sid "$sid" '
     map(select(.sessionId == $sid)) | max_by(.startedAt) | .bridgeSessionId // empty
   ' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/sessions/*.json 2>/dev/null)
+fi
+
+# Usage credits: also absent from the status JSON, so ask the (undocumented)
+# endpoint behind /usage, with Claude Code's own OAuth token. The response is
+# cached and shared between sessions; failed tries count towards the interval
+# too. Figures not refreshed for an hour are dropped.
+credits=""
+usage_credits() {
+  local config=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
+  local dir=${XDG_CACHE_HOME:-$HOME/.cache}/claude-statusline
+  local file=$dir/credits.json old now body new
+  now=$(date +%s)
+  old=$(jq -c . "$file" 2>/dev/null)
+  [ -n "$old" ] || old='{}'
+
+  save() { printf '%s' "$1" >"$file.$$" && mv -f -- "$file.$$" "$file"; }
+
+  if jq -e --argjson now "$now" '$now - (.tried // 0) >= 120' <<<"$old" >/dev/null; then
+    mkdir -p "$dir" || return
+    old=$(jq -c --argjson now "$now" '.tried = $now' <<<"$old")
+    save "$old"
+    # The token goes through a pipe so it never shows up in the process list.
+    body=$(jq -er '.claudeAiOauth.accessToken | "Authorization: Bearer \(.)"' "$config/.credentials.json" 2>/dev/null |
+      curl -sf -m 3 -H @- -H 'anthropic-beta: oauth-2025-04-20' https://api.anthropic.com/api/oauth/usage 2>/dev/null)
+    new=$(jq -ce --argjson now "$now" '.extra_usage | select(.is_enabled and .used_credits != null)
+      | {tried: $now, fetched: $now, used: .used_credits, limit: .monthly_limit, places: (.decimal_places // 2)}' <<<"$body" 2>/dev/null) &&
+      old=$new && save "$old"
+  fi
+
+  # -> "$used/$limit", percentage, color (the last two empty without a limit).
+  jq -r --argjson now "$now" '
+    def heat: if . < 55 then "100;200;100" elif . < 70 then "240;200;80" elif . < 85 then "255;170;50" else "255;68;68" end;
+    select($now - (.fetched // 0) < 3600)
+    | pow(10; .places) as $unit
+    | def money: (. / $unit * 100 | round) as $c
+        | "$\($c / 100 | floor)" + (if $c % 100 == 0 then "" else ".\($c % 100 + 100 | tostring | .[1:])" end);
+      (if (.limit // 0) > 0 then .used / .limit * 100 else null end) as $p
+    | [ (.used | money) + (if $p == null then "" else "/\(.limit | money)" end),
+        (if $p == null then "" else ($p | round | tostring) end),
+        (if $p == null then "" else ($p | heat) end) ]
+    | join("\u001f")
+  ' <<<"$old"
+}
+if [ -n "$on_credits" ]; then
+  IFS=$'\x1f' read -r credits pctc heatc < <(usage_credits)
 fi
 
 # Dir: relative to ~.
@@ -153,8 +204,15 @@ if [ -n "$cache" ] || [ -n "$sess" ] || [ -n "$cdown" ] || [ -n "$cold" ] || [ -
   [ -n "$ttl" ] && ch="${gray}${ttl}${R} $ch"
   l1+=("$ch")
 fi
-[ -n "$pct5" ] && l1+=("$(limit 5h "$pct5" "$heat5" "$reset5")")
-[ -n "$pct7" ] && l1+=("$(limit 7d "$pct7" "$heat7" "$reset7")")
+# Usage credits replace the plan limits; without figures, the limits stay.
+if [ -n "$credits" ]; then
+  u=$credits
+  [ -n "$pctc" ] && u="$u $(c "$heatc")${pctc}%${R}"
+  l1+=("$u")
+else
+  [ -n "$pct5" ] && l1+=("$(limit 5h "$pct5" "$heat5" "$reset5")")
+  [ -n "$pct7" ] && l1+=("$(limit 7d "$pct7" "$heat7" "$reset7")")
+fi
 
 # Line 2
 d="${blue}${shown}${R}"
